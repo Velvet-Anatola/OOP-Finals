@@ -2,5 +2,5 @@
 
 12/04/2026 - PROGRESS FOLDER CREATED
 
--File created - Refactoring_v1.java
+-File created - Refactoring_v1.java, univEntity
 - comments: first refactoring attempt, not working -Angelo

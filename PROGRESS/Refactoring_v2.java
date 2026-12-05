@@ -1,3 +1,6 @@
+import java.util.ArrayList;
+import java.util.Scanner;
+
 
 interface UniversityEntityOperations {
     void registerToSystem();
@@ -101,7 +104,7 @@ class RegularUndergrad extends Person {
 
     @Override
     public void issueTranscriptOrRecord() {
-        System.out.println("=== OFFICIAL RECORD: " + getfullName() + " [" + id + "] ===");
+        System.out.println("=== OFFICIAL RECORD: " + getfullName() + " [" + getId() + "] ===");
         System.out.println("Program: " + program + " | Units: " + totalUnits);
         System.out.println("Courses: " + courses);
         System.out.println("Current Balance: PHP " + balance);
@@ -117,8 +120,6 @@ class RegularUndergrad extends Person {
             System.out.println("[CLEARANCE] HOLD: " + getfullName() + " still owes PHP " + balance);
         }
     }
-
-
 }
 
 

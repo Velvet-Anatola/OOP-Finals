@@ -8,4 +8,4 @@
 12/05/2026 
 
 -File created - Refactoring_v2.java - 8:56 PM
-- comments: added getters -Angelo
+- comments: added getters, some are still missing indicated with comments -Angelo

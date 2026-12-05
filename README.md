@@ -4,3 +4,8 @@
 
 -File created - Refactoring_v1.java, univEntity
 - comments: first refactoring attempt, not working -Angelo
+
+12/05/2026 
+
+-File created - Refactoring_v2.java - 8:56 PM
+-comments: added getters

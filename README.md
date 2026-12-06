@@ -17,5 +17,4 @@
    1. Did it similarly to RegularUnderGrad.java with some differences
    2. public void updateSpecialAttribute() on both files are still not done
    3. Refactoring_v1.java & Refactoring_v2.java will be scrapped.
--  Notes: Need to check if we can put private double discountRate in the UniversityEntityOperations.java
-      - Angelo
+-  Notes: Need to check if we can put private double discountRate in the UniversityEntityOperations.java - Angelo

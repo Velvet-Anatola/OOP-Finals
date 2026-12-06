@@ -18,3 +18,7 @@
    2. public void updateSpecialAttribute() on both files are still not done
    3. Refactoring_v1.java & Refactoring_v2.java will be scrapped.
 -  Notes: Need to check if we can put private double discountRate in the UniversityEntityOperations.java - Angelo
+
+-File created - TeachingAssistant.java - 11:42 PM
+- comments:
+   1. applyScholarshipOrGrant(),issueTranscriptOrRecord(),approveClearance(),getRecordSummary(), and SpecialUpdateMenu() not yet done

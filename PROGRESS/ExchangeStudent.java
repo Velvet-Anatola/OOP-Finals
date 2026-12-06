@@ -59,7 +59,7 @@ class ExchangeStudent extends UniversityEntity {
         return getBalance();
     }
 
-    @Override //I forgot to reduce -angelo 
+    @Override
     public void processPayment(double amount) {
         if (processStandardPayment(amount)) {
             System.out.println("[BILLING] Foreign wire/cash payment of PHP "

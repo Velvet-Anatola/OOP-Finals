@@ -11,8 +11,8 @@
 - comments: added getters, some are still missing indicated with comments -Angelo
 
 -File created - GraduateStudent.java & ExchangeStudent.java - 6:37 PM
-- comments: - did it similarly to RegularUnderGrad.java with some differences
-            - public void updateSpecialAttribute() on both files are still not done
-            - Notes: Need to check if we can put private double discountRate in the UniversityEntityOperations.java
-            - Refactoring_v1.java & Refactoring_v2.java will be scrapped.
+- comments: * did it similarly to RegularUnderGrad.java with some differences
+            * public void updateSpecialAttribute() on both files are still not done
+            * Notes: Need to check if we can put private double discountRate in the UniversityEntityOperations.java
+            * Refactoring_v1.java & Refactoring_v2.java will be scrapped.
             - Angelo

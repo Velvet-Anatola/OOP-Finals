@@ -46,6 +46,7 @@ abstract class UniversityEntity implements UniversityEntityOperations {
 
     private int totalUnits;
     private double balance;
+    private double discountRate;
     private boolean cleared;
 
     protected UniversityEntity(String id, String fullName) {
@@ -72,6 +73,10 @@ abstract class UniversityEntity implements UniversityEntityOperations {
 
     protected final double getBalance() {
         return balance;
+    }
+    
+    protected double getDiscountRate() {
+        return discountRate; 
     }
 
     protected final boolean isCleared() {

@@ -3,12 +3,19 @@ import java.util.Scanner;
 
 interface UniversityEntityOperations {
     void registerToSystem();
+
     void enrollCourse(String courseCode, int units);
+
     void dropCourse(String courseCode);
+
     double calculateTuitionOrStipend();
+
     void processPayment(double amount);
+
     void applyScholarshipOrGrant(double percentage);
+
     void issueTranscriptOrRecord();
+
     void approveClearance();
 }
 
@@ -154,7 +161,8 @@ class GraduateStudent implements UniversityEntityOperations {
         double labAndLibraryFee = 6000.0;
         double gross = (totalUnits * ratePerUnit) + labAndLibraryFee;
         balance = gross - researchGrant;
-        if (balance < 0) balance = 0;
+        if (balance < 0)
+            balance = 0;
         return balance;
     }
 
@@ -213,7 +221,8 @@ class InternationalExchangeStudent implements UniversityEntityOperations {
 
     @Override
     public void registerToSystem() {
-        System.out.println("[REG] Exchange Student " + fullName + " from " + homeUniversity + " (Visa: " + visaStatus + ")");
+        System.out.println(
+                "[REG] Exchange Student " + fullName + " from " + homeUniversity + " (Visa: " + visaStatus + ")");
     }
 
     @Override
@@ -406,7 +415,7 @@ public class UniversityLegacySystem {
     public static Scanner scanner = new Scanner(System.in);
 
     public static void main(String[] args) {
-        
+
         database.add(new RegularUndergrad("2026-001", "Maria Santos", "BS Information Technology"));
         database.add(new GraduateStudent("2026-002", "Juan Dela Cruz", "AI in Distributed Systems"));
         database.add(new InternationalExchangeStudent("2026-003", "Kenji Takahashi", "Tokyo Tech", "ACTIVE"));
@@ -435,22 +444,27 @@ public class UniversityLegacySystem {
             if (choice.equals("1")) {
                 for (int i = 0; i < database.size(); i++) {
                     UniversityEntityOperations entity = database.get(i);
-                    // Naive downcasting without instanceof checks in unsafe paths or repetitive type checks
+                    // Naive downcasting without instanceof checks in unsafe paths or repetitive
+                    // type checks
                     if (entity instanceof RegularUndergrad) {
                         RegularUndergrad u = (RegularUndergrad) entity;
                         System.out.println(i + ": [UNDERGRAD] " + u.id + " - " + u.fullName + " (" + u.program + ")");
                     } else if (entity instanceof GraduateStudent) {
                         GraduateStudent g = (GraduateStudent) entity;
-                        System.out.println(i + ": [GRAD] " + g.id + " - " + g.fullName + " (Thesis: " + g.thesisTopic + ")");
+                        System.out.println(
+                                i + ": [GRAD] " + g.id + " - " + g.fullName + " (Thesis: " + g.thesisTopic + ")");
                     } else if (entity instanceof InternationalExchangeStudent) {
                         InternationalExchangeStudent ex = (InternationalExchangeStudent) entity;
-                        System.out.println(i + ": [EXCHANGE] " + ex.id + " - " + ex.fullName + " (" + ex.homeUniversity + ")");
+                        System.out.println(
+                                i + ": [EXCHANGE] " + ex.id + " - " + ex.fullName + " (" + ex.homeUniversity + ")");
                     } else if (entity instanceof TeachingAssistant) {
                         TeachingAssistant ta = (TeachingAssistant) entity;
-                        System.out.println(i + ": [TA] " + ta.id + " - " + ta.fullName + " (Assisting: " + ta.assignedCourse + ")");
+                        System.out.println(i + ": [TA] " + ta.id + " - " + ta.fullName + " (Assisting: "
+                                + ta.assignedCourse + ")");
                     } else if (entity instanceof ExternalAuditor) {
                         ExternalAuditor au = (ExternalAuditor) entity;
-                        System.out.println(i + ": [AUDITOR] " + au.id + " - " + au.fullName + " (" + au.organization + ")");
+                        System.out.println(
+                                i + ": [AUDITOR] " + au.id + " - " + au.fullName + " (" + au.organization + ")");
                     }
                 }
             } else if (choice.equals("2")) {

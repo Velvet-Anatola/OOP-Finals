@@ -31,7 +31,6 @@ public interface UniversityEntityOperations {
     String getFullName();
 }
 
-
 /*
  * Abstract parent class
  * This class contains the common attributes and behavior
@@ -156,9 +155,9 @@ abstract class UniversityEntity implements UniversityEntityOperations {
             }
 
             result.append(entry.getKey())
-                  .append(" (")
-                  .append(entry.getValue())
-                  .append("u)");
+                    .append(" (")
+                    .append(entry.getValue())
+                    .append("u)");
         }
 
         return result.toString();
@@ -186,19 +185,17 @@ abstract class UniversityEntity implements UniversityEntityOperations {
             cleared = true;
 
             System.out.println(
-                "[CLEARANCE] " + entityType + " " +
-                fullName + " is CLEARED."
-            );
+                    "[CLEARANCE] " + entityType + " " +
+                            fullName + " is CLEARED.");
 
         } else {
             cleared = false;
 
             System.out.println(
-                "[CLEARANCE] HOLD: " +
-                fullName +
-                " still owes PHP " +
-                balance
-            );
+                    "[CLEARANCE] HOLD: " +
+                            fullName +
+                            " still owes PHP " +
+                            balance);
         }
     }
 }

@@ -1,8 +1,8 @@
 # OOP-Finals
 
-Task pending
-- [ ] - UniversityEntityOperations.java
-- [ ] - RegularUndergrad.java
+Tasks
+- [x] - UniversityEntityOperations.java
+- [x] - RegularUndergrad.java
 - [ ] - GraduateStudent.java
 - [ ] - ExchangeStudent.java
 - [ ] - TeachingAssistant.java

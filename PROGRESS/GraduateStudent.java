@@ -100,14 +100,14 @@ class GraduateStudent extends UniversityEntity {
     public void updateSpecialAttribute(String option, String value) {
         if ("1".equals(option)) {
 
-            System.out.println(
-                "[INFO] Thesis Topic is immutable after registration."
-            );
+            System.out.println("New Thesis topic: ");
+            
+            this.visaStatus = scanner.nextLine();
+            System.out.println("Updated successfully.");
 
         } else {
 
             System.out.println("[ERROR] Invalid update option.");
         }
     }
-
 }

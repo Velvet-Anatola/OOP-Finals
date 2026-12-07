@@ -129,7 +129,11 @@ class ExchangeStudent extends UniversityEntity {
         if ("1".equals(option)) {
 
             System.out.println(
-                "[INFO] Degree program is immutable after registration."
+                "New Visa Status: "
+            );
+          this.visaStatus = scanner.nextLine();
+          System.out.println(
+                "Updated successfully."
             );
 
         } else {

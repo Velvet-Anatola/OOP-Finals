@@ -1,6 +1,6 @@
 class ExternalAuditor extends UniversityEntity {
     private String organization;
-    private ArrayList<String> auditedCourses = new ArrayList<>();
+    private ArrayList<String> auditedCourses = new ArrayList<String>();
     private double flatFeeBalance = 0.0;
 
     public ExternalAuditor(String id, String fullName, String organization){
@@ -9,7 +9,7 @@ class ExternalAuditor extends UniversityEntity {
     }
   
     public String getOrganization(){ return organization; }
-    //missing arrayList not sure how to do that
+    public ArrayList<String> getAudits() { return (auditedCourses); }
     public double getFlatFeeBalance(){ return flatFeeBalance;}
 
 

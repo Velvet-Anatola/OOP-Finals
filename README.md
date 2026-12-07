@@ -32,10 +32,10 @@
 - -Angelo
 
 - Task pending
-- [] - UniversityEntityOperations.java
-- [] - RegularUndergrad.java
-- [] - GraduateStudent.java
-- [] - ExchangeStudent.java
-- [] - TeachingAssistant.java
-- [] - ExternalAuditor.java
-- [] - UniversityLegacySystem.java
+- [ ] - UniversityEntityOperations.java
+- [ ] - RegularUndergrad.java
+- [ ] - GraduateStudent.java
+- [ ] - ExchangeStudent.java
+- [ ] - TeachingAssistant.java
+- [ ] - ExternalAuditor.java
+- [ ] - UniversityLegacySystem.java

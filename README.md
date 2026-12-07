@@ -1,5 +1,14 @@
 # OOP-Finals
 
+Task pending
+- [ ] - UniversityEntityOperations.java
+- [ ] - RegularUndergrad.java
+- [ ] - GraduateStudent.java
+- [ ] - ExchangeStudent.java
+- [ ] - TeachingAssistant.java
+- [ ] - ExternalAuditor.java
+- [ ] - UniversityLegacySystem.java
+
 12/04/2026 - PROGRESS FOLDER CREATED
 
 -File created - Refactoring_v1.java, univEntity
@@ -31,11 +40,3 @@
    2. majority of the override is still not done
 - -Angelo
 
-Task pending
-- [ ] - UniversityEntityOperations.java
-- [ ] - RegularUndergrad.java
-- [ ] - GraduateStudent.java
-- [ ] - ExchangeStudent.java
-- [ ] - TeachingAssistant.java
-- [ ] - ExternalAuditor.java
-- [ ] - UniversityLegacySystem.java

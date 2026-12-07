@@ -39,7 +39,7 @@ class TeachingAssistant extends UniversityEntity {
 
  @Override
     public double calculateTuitionOrStipend() {
-        double grossTuition = (units * 2800.0) + 6000.0;
+        double grossTuition = (getTotalUnits() * 2800.0) + 6000.0;
         tuitionBalance = grossTuition - monthlyStipend;
         setBalance(tuitionBalance);
         return getBalance();
@@ -60,15 +60,15 @@ class TeachingAssistant extends UniversityEntity {
 
     @Override
     public void issueTranscriptOrRecord() {
-        System.out.println("=== TA RECORD: " + fullName + " (Assisting: " + assignedCourse + ") ===");
+        System.out.println("=== TA RECORD: " + getFullName() + " (Assisting: " + assignedCourse + ") ===");
         System.out.println("Enrolled: " + enrolledCourses + " | Net Ledger: PHP " + tuitionBalance);
     }
 
     @Override //NOT YET DONE
     public void approveClearance() {
         if (tuitionBalance <= 0) {
-            cleared = true;
-            System.out.println("[CLEARANCE] TA " + fullName + " cleared.");
+            setCleared(true);
+            System.out.println("[CLEARANCE] TA " + getFullName() + " cleared.");
         } else {
             System.out.println("[CLEARANCE] HOLD: TA owes PHP " + tuitionBalance);
         }
@@ -78,7 +78,7 @@ class TeachingAssistant extends UniversityEntity {
    @Override //NOT YET DONE
     public String getRecordSummary() {
 
-        return "[EXCHANGE] " +
+        return "[TA] " +
                 getId() +
                 " - " +
                 getFullName() +

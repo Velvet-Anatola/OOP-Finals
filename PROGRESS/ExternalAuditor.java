@@ -74,25 +74,26 @@ class ExternalAuditor extends UniversityEntity {
                 " - " +
                 getFullName();
 
-    @Override //not yet done
+    @Override //double check
     public String getSpecialUpdateMenu() {
 
-        return "1. Update Audited Course";
+        return "1. Add Audited Course\n2. Remove Audited Course";
     }
 
-    @Override //not yet done
+    @Override //double check
     public void updateSpecialAttribute(
             String option,
             String value) {
 
         if ("1".equals(option)) {
-
-            System.out.println(
-                "[INFO] Degree program is immutable after registration."
-            );
-
+                enrollCourse(value,0);
+            System.out.println("[INFO] " + value + " Added.");
+        }
+        else if ("2".equals(option)) {
+            dropCourse(value);
+            System.out.println("[INFO] " + value + " Dropped.");
+            
         } else {
-
             System.out.println("[ERROR] Invalid update option.");
         }
     }

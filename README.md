@@ -22,3 +22,11 @@
 -File created - TeachingAssistant.java - 11:42 PM
 - comments:
    1. applyScholarshipOrGrant(),issueTranscriptOrRecord(),approveClearance(),getRecordSummary(), and SpecialUpdateMenu() not yet done
+ 
+12/07/2026
+
+-File created - ExternalAuditor.java - 9:50 PM
+- comments:
+   1. Did it similarly to RegularUnderGrad.java with some differences
+   2. majority of the override is still not done
+- -Angelo

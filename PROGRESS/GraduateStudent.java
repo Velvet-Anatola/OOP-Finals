@@ -102,7 +102,7 @@ class GraduateStudent extends UniversityEntity {
 
             System.out.println("New Thesis topic: ");
             
-            this.visaStatus = scanner.nextLine();
+            this.thesisTopic = scanner.nextLine();
             System.out.println("Updated successfully.");
 
         } else {

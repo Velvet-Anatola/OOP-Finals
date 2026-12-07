@@ -31,7 +31,7 @@
    2. majority of the override is still not done
 - -Angelo
 
-- Task pending
+Task pending
 - [ ] - UniversityEntityOperations.java
 - [ ] - RegularUndergrad.java
 - [ ] - GraduateStudent.java

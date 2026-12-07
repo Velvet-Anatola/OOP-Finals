@@ -90,7 +90,7 @@ class TeachingAssistant extends UniversityEntity {
     @Override //NOT YET DONE
     public String getSpecialUpdateMenu() {
 
-        return "1. Update Visa Status";
+        return "1. Change Assigned Course";
     }
 
     @Override //NOT YET DONE
@@ -101,8 +101,11 @@ class TeachingAssistant extends UniversityEntity {
         if ("1".equals(option)) {
 
             System.out.println(
-                "[INFO] Degree program is immutable after registration."
+                "New Assigned Course:  ."
             );
+            this.assignedCourse = scanner.nextLine();
+            System.out.println("Updated successfully.");
+
 
         } else {
 

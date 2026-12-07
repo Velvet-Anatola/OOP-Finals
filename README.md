@@ -1,42 +1,164 @@
-# OOP-Finals
 
-Tasks
-- [x] - UniversityEntityOperations.java
-- [x] - RegularUndergrad.java
-- [ ] - GraduateStudent.java
-- [ ] - ExchangeStudent.java
-- [ ] - TeachingAssistant.java
-- [ ] - ExternalAuditor.java
-- [ ] - UniversityLegacySystem.java
+# OOP Finals – University Management System
 
-12/04/2026 - PROGRESS FOLDER CREATED
+## Project Overview
+This repository contains the final project for Object-Oriented Programming (OOP). It focuses on implementing and refactoring a University Management System using Java and Object-Oriented Programming principles.
 
--File created - Refactoring_v1.java, univEntity
-- comments: first refactoring attempt, removed duplicate variables -Angelo
+---
 
-12/05/2026 
+## Task Checklist
 
--File created - Refactoring_v2.java - 8:56 PM
-- comments: added getters, some are still missing indicated with comments -Angelo
+### Implementation Status
+- [x] `UniversityEntityOperations.java`
+- [x] `RegularUndergrad.java`
+- [ ] `GraduateStudent.java`
+- [ ] `ExchangeStudent.java`
+- [ ] `TeachingAssistant.java`
+- [ ] `ExternalAuditor.java`
+- [ ] `UniversityLegacySystem.java`
 
-12/06/2026 
+**Progress:** 2 / 7 completed
 
--File created - GraduateStudent.java & ExchangeStudent.java - 6:37 PM
-- comments:
-   1. Did it similarly to RegularUnderGrad.java with some differences
-   2. public void updateSpecialAttribute() on both files are still not done
-   3. Refactoring_v1.java & Refactoring_v2.java will be scrapped.
--  Notes: Need to check if we can put private double discountRate in the UniversityEntityOperations.java - Angelo
+---
 
--File created - TeachingAssistant.java - 11:42 PM
-- comments:
-   1. applyScholarshipOrGrant(),issueTranscriptOrRecord(),approveClearance(),getRecordSummary(), and SpecialUpdateMenu() not yet done
- 
-12/07/2026
+## Development Progress
 
--File created - ExternalAuditor.java - 9:50 PM
-- comments:
-   1. Did it similarly to RegularUnderGrad.java with some differences
-   2. majority of the override is still not done
-- -Angelo
+### December 4, 2026 – Project Initialization
+**Created Files:**
+- `Refactoring_v1.java`
+- `univEntity`
 
+**Updates:**
+- [x] Created initial project progress folder.
+- [x] Started the first refactoring attempt.
+- [x] Removed duplicate variables.
+- [ ] Review initial code structure.
+
+**Contributor:** Angelo
+
+---
+
+### December 5, 2026 – Second Refactoring
+**Created File:** `Refactoring_v2.java`
+
+**Time:** 8:56 PM
+
+**Updates:**
+- [x] Added getter methods.
+- [ ] Implement remaining missing getters.
+- [x] Marked unfinished implementations with comments.
+
+**Contributor:** Angelo
+
+---
+
+### December 6, 2026 – Student Classes Implementation
+
+**Created Files:**
+- `GraduateStudent.java`
+- `ExchangeStudent.java`
+
+**Time:** 6:37 PM
+
+**Updates:**
+- [x] Followed the general structure of `RegularUndergrad.java`.
+- [x] Implemented class-specific differences.
+- [ ] Complete `updateSpecialAttribute()` in `GraduateStudent.java`.
+- [ ] Complete `updateSpecialAttribute()` in `ExchangeStudent.java`.
+- [ ] Remove obsolete `Refactoring_v1.java` and `Refactoring_v2.java`.
+
+**Technical Notes:**
+- [ ] Review whether `private double discountRate` can be moved into `UniversityEntityOperations.java`.
+- [ ] Check for duplicate attributes and unnecessary code repetition.
+
+**Contributor:** Angelo
+
+---
+
+### December 6, 2026 – Teaching Assistant Implementation
+
+**Created File:** `TeachingAssistant.java`
+
+**Time:** 11:42 PM
+
+**Pending Methods:**
+- [ ] `applyScholarshipOrGrant()`
+- [ ] `issueTranscriptOrRecord()`
+- [ ] `approveClearance()`
+- [ ] `getRecordSummary()`
+- [ ] `SpecialUpdateMenu()`
+
+**Contributor:** Angelo
+
+---
+
+### December 7, 2026 – External Auditor Implementation
+
+**Created File:** `ExternalAuditor.java`
+
+**Time:** 9:50 PM
+
+**Updates:**
+- [x] Followed the general structure of `RegularUndergrad.java`.
+- [x] Added class-specific differences.
+- [ ] Complete remaining overridden methods.
+- [ ] Review method implementations.
+- [ ] Ensure consistency with the parent class.
+
+**Contributor:** Angelo
+
+---
+
+## Overall Pending Tasks
+
+### Class Implementation
+- [ ] Complete `GraduateStudent.java`.
+- [ ] Complete `ExchangeStudent.java`.
+- [ ] Complete `TeachingAssistant.java`.
+- [ ] Complete `ExternalAuditor.java`.
+- [ ] Implement `UniversityLegacySystem.java`.
+
+### Code Refactoring
+- [ ] Remove obsolete refactoring files.
+- [ ] Review inheritance and polymorphism.
+- [ ] Check encapsulation and access modifiers.
+- [ ] Remove duplicate attributes and methods.
+- [ ] Complete all overridden methods.
+
+### Testing and Finalization
+- [ ] Test individual class implementations.
+- [ ] Test method overriding and inheritance.
+- [ ] Test system integration.
+- [ ] Fix identified bugs.
+- [ ] Perform final code review.
+
+---
+
+## Development Guidelines
+
+- Follow Object-Oriented Programming principles.
+- Maintain consistent naming conventions.
+- Use appropriate access modifiers.
+- Avoid unnecessary code duplication.
+- Keep class implementations consistent.
+- Document unfinished methods using `TODO` comments.
+- Test every completed implementation.
+
+---
+
+## Progress Summary
+
+| Category | Status |
+|---|---|
+| University Entity Operations | Completed |
+| Regular Undergraduate | Completed |
+| Graduate Student | Pending |
+| Exchange Student | Pending |
+| Teaching Assistant | Pending |
+| External Auditor | Pending |
+| University Legacy System | Pending |
+
+---
+
+**Last Updated:** December 7, 2026  
+**Project:** OOP Finals – University Management System

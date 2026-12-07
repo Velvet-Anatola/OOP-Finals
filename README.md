@@ -101,9 +101,9 @@ This repository contains the final project for Object-Oriented Programming (OOP)
 **Updates:**
 - [x] Followed the general structure of `RegularUndergrad.java`.
 - [x] Added class-specific differences.
-- [ ] Complete remaining overridden methods.
+- [x] Complete remaining overridden methods.
 - [ ] Review method implementations.
-- [ ] Ensure consistency with the parent class.
+- [x] Ensure consistency with the parent class.
 
 **Contributor:** Angelo
 

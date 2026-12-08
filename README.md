@@ -107,6 +107,25 @@ This repository contains the final project for Object-Oriented Programming (OOP)
 
 **Contributor:** Angelo
 
+
+### December 8, 2026 – UniversityLegacySystem Implementation
+
+**Created File:** `UniversityLegacySystem.java`
+
+**Time:** 2:30 PM
+
+- [x] Created mainMenu().
+- [x] Removed the downcasting in option #1.
+- [x] Created listRecords() as a replacement for option #1 downcasting.
+- [x] Created registration() for option #2.
+- [x] Created createEntity(type,id,name) which returns the specific type of entity.
+- [ ] Review id checking implementation.
+- [ ] Review createEntity implementation.
+- [ ] Option #4 - #7 pending
+
+**Contributor:** Angelo
+
+
 ---
 
 ## Overall Pending Tasks

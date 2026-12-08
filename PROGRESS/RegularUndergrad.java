@@ -1,3 +1,4 @@
+
 public class RegularUndergrad extends UniversityEntity {
 
     private final String program;

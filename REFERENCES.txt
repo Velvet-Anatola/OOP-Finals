@@ -1,3 +1,5 @@
 References:
 
 Programiz. (n.d.). Java interfaces. https://www.programiz.com/java-programming/interfaces
+
+GeeksforGeeks. (n.d.). Console readLine() method in Java with examples. https://www.geeksforgeeks.org/java/console-readline-method-in-java-with-examples/

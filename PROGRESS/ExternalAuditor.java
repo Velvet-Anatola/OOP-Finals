@@ -1,3 +1,5 @@
+import java.util.ArrayList;
+
 class ExternalAuditor extends UniversityEntity {
     private String organization;
     private ArrayList<String> auditedCourses = new ArrayList<String>();
@@ -73,10 +75,10 @@ class ExternalAuditor extends UniversityEntity {
                 getId() +
                 " - " +
                 getFullName();
+    }
 
     @Override //double check
-    public String getSpecialUpdateMenu() {
-
+    public String getSpecialUpdateMenu(){
         return "1. Add Audited Course\n2. Remove Audited Course";
     }
 

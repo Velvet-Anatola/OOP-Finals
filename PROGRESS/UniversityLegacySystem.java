@@ -126,7 +126,7 @@ public class UniversityLegacySystem {
       if (id.isEmpty() || name.isEmpty()){
         System.out.println("[NOTICE] ID or Name cannot be empty");
         return;
-      }else if (id.contains(id)){ //this is a logic error
+      }else if (database.contains(id)){ //this is a logic error // original conditional: else if (id.contains(id)) | new conditional calls arraylist contains function, referencing database where all entities are stored
         System.out.println("[NOTICE] ID number already exists in the system");
         return;
       }

@@ -60,8 +60,6 @@ This repository contains the final project for Object-Oriented Programming (OOP)
 
 **Time:** 6:37 PM
 
----
-
 **Updates:**
 - [x] Followed the general structure of `RegularUndergrad.java`.
 - [x] Implemented class-specific differences.

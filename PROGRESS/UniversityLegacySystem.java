@@ -59,24 +59,27 @@ public class UniversityLegacySystem {
             break;
             case "5": //not done
                 UniversityEntityOperations entity = selectEntity();
-                if (entity == null) { return; }
+                if (entity != null){ 
                     System.out.print("Enter Payment Amount (PHP): ");
                     double amt = Double.parseDouble(scanner.nextLine());
                     entity.processPayment(amt);
+                }
             break;
             case "6": //not done
                 UniversityEntityOperations entity = selectEntity();
-                if (entity == null) { return; }
+                if (entity != null) {
                     entity.issueTranscriptOrRecord();
                     entity.approveClearance();
+                }
             case "7": //I think its done
               UniversityEntityOperations target = selectEntity();
-                if (target == null) { return; }
+                if (target != null) {
               System.out.println(target.getSpecialUpdateMenu());
               System.out.println("Option: ");
               String option = scanner.nextLine();
 		          String value = readLine("Update: ");
 		          target.updateSpecialAttribute(option, value);
+                }
             break;
             case "0":
                 running = false;

@@ -121,7 +121,7 @@ class ExchangeStudent extends UniversityEntity {
         return "1. Update Visa Status";
     }
 
-    @Override //NOT YET DONE
+    @Override
     public void updateSpecialAttribute(
             String option,
             String value) {
@@ -131,7 +131,7 @@ class ExchangeStudent extends UniversityEntity {
             System.out.println(
                 "New Visa Status: "
             );
-          this.visaStatus = scanner.nextLine();
+          this.visaStatus = value.trim();
           System.out.println(
                 "Updated successfully."
             );

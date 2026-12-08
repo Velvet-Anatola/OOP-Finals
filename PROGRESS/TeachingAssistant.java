@@ -27,8 +27,6 @@ class TeachingAssistant extends UniversityEntity {
 
  @Override
  public void dropCourse(String courseCode){
-  if (removeCourse(courseCode)) {
-
           if (removeCourse(courseCode)) {
             System.out.println("[DROP] Dropped " + courseCode + " for " + getFullName());
         } else {

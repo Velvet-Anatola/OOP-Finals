@@ -63,12 +63,12 @@ This repository contains the final project for Object-Oriented Programming (OOP)
 **Updates:**
 - [x] Followed the general structure of `RegularUndergrad.java`.
 - [x] Implemented class-specific differences.
-- [ ] Complete `updateSpecialAttribute()` in `GraduateStudent.java`.
-- [ ] Complete `updateSpecialAttribute()` in `ExchangeStudent.java`.
-- [ ] Remove obsolete `Refactoring_v1.java` and `Refactoring_v2.java`.
+- [x] Complete `updateSpecialAttribute()` in `GraduateStudent.java`.
+- [x] Complete `updateSpecialAttribute()` in `ExchangeStudent.java`.
+- [x] Remove obsolete `Refactoring_v1.java` and `Refactoring_v2.java`.
 
 **Technical Notes:**
-- [ ] Review whether `private double discountRate` can be moved into `UniversityEntityOperations.java`.
+- [x] Review whether `private double discountRate` can be moved into `UniversityEntityOperations.java`.
 - [ ] Check for duplicate attributes and unnecessary code repetition.
 
 **Contributor:** Angelo

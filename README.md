@@ -109,6 +109,7 @@ This repository contains the final project for Object-Oriented Programming (OOP)
 
 **Contributor:** Angelo
 
+---
 
 ### December 8, 2026 – UniversityLegacySystem Implementation
 
@@ -126,7 +127,6 @@ This repository contains the final project for Object-Oriented Programming (OOP)
 - [ ] Option #4 - #7 pending
 
 **Contributor:** Angelo
-
 
 ---
 

@@ -85,26 +85,23 @@ class TeachingAssistant extends UniversityEntity {
                 ")";
     }
 
-    @Override //NOT YET DONE
+    @Override
     public String getSpecialUpdateMenu() {
 
-        return "1. Change Assigned Course";
+        return "1. Update Stipend Amount";
     }
 
-    @Override //NOT YET DONE
+    @Override
     public void updateSpecialAttribute(
             String option,
             String value) {
 
         if ("1".equals(option)) {
-
             System.out.println(
-                "New Assigned Course:  ."
+                "Update Stipend Amount:  ."
             );
-            this.assignedCourse = scanner.nextLine();
+            this.monthlyStipend = scanner.nextDouble();
             System.out.println("Updated successfully.");
-
-
         } else {
 
             System.out.println("[ERROR] Invalid update option.");

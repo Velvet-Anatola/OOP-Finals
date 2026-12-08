@@ -1,3 +1,5 @@
+import java.util.Scanner;
+
 class GraduateStudent extends UniversityEntity {
   private String thesisTopic;
   private double researchGrant;
@@ -102,7 +104,7 @@ class GraduateStudent extends UniversityEntity {
 
             System.out.println("New Thesis topic: ");
             
-            this.thesisTopic = scanner.nextLine();
+            this.thesisTopic = value.trim();
             System.out.println("Updated successfully.");
 
         } else {

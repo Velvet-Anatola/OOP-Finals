@@ -165,7 +165,7 @@ public class RegularUndergrad extends UniversityEntity {
                 " - " +
                 getFullName() +
                 " (" +
-                program +
+                getProgram() +
                 ")";
     }
 

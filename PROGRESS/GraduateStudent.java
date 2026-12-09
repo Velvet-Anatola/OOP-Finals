@@ -101,10 +101,10 @@ class GraduateStudent extends UniversityEntity {
   @Override //need to doublecheck
     public void updateSpecialAttribute(String option, String value) {
         if ("1".equals(option)) {
-
-            System.out.println("New Thesis topic: ");
-            
             this.thesisTopic = value.trim();
+          
+            System.out.println("New Thesis topic: " + this.thesisTopic + ")" ;
+            
             System.out.println("Updated successfully.");
 
         } else {

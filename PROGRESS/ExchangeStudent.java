@@ -1,7 +1,7 @@
 class ExchangeStudent extends UniversityEntity {
   private final String homeUniversity;
   private String visaStatus;
-  private double discountRate; //we can put this in universityEntity
+  
 
     public ExchangeStudent(String id, String fullName, String homeUniversity, String visaStatus){
     super(id, fullName);
@@ -75,7 +75,7 @@ class ExchangeStudent extends UniversityEntity {
             return;
         }
 
-        discountRate = percentage;
+        this.discountRate = percentage;
 
         System.out.println(
             "[GRANT] Applied " +
@@ -111,7 +111,7 @@ class ExchangeStudent extends UniversityEntity {
                 " - " +
                 getFullName() +
                 " (" +
-                homeUniversity +
+                getHomeUniversity() +
                 ")";
     }
 
@@ -127,11 +127,11 @@ class ExchangeStudent extends UniversityEntity {
             String value) {
 
         if ("1".equals(option)) {
-
+            this.visaStatus = value.trim();
             System.out.println(
-                "New Visa Status: "
+                "New Visa Status: " + this.visaStatus // old code did not print new status to console
             );
-          this.visaStatus = value.trim();
+          
           System.out.println(
                 "Updated successfully."
             );

@@ -2,7 +2,7 @@
 public class RegularUndergrad extends UniversityEntity {
 
     private final String program;
-    private double discountRate;
+    
 
     public RegularUndergrad(
             String id,

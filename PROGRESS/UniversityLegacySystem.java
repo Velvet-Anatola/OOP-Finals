@@ -1,4 +1,4 @@
-import java.util.ArrayList;
+import java.util.ArrayList;  //OKAY NA TO GUYS
 import java.util.List;
 import java.util.Scanner;
 
@@ -38,46 +38,58 @@ public class UniversityLegacySystem {
                     entity.enrollCourse(code, units);
                 }
             break;
-            case "4": //not done
-                UniversityEntityOperations entity = selectEntity();
-                if (entity != null) {
-                    double initialDue = entity.calculateTuitionOrStipend();
+            case "4": { //DONE
+                UniversityEntityOperations entity4 = selectEntity();
+                if (entity4 != null) {
+                    double initialDue = entity4.calculateTuitionOrStipend();
                     System.out.println("[ASSESSMENT] Initial Computed Amount: PHP " + initialDue);
                     System.out.print("Apply Grant/Discount? (y/n): ");
-                    if (scanner.nextLine().equalsIgnoreCase("y")) {
-                        // Inconsistent parameter behavior exposed to caller!
-                        if (entity instanceof GraduateStudent) {
+                    String answer = scanner.nextLine();
+                    if (answer.equalsIgnoreCase("y")) {
+                        if (entity4 instanceof GraduateStudent) {
                             System.out.print("Enter flat research grant in PHP: ");
                         } else {
                             System.out.print("Enter discount rate (e.g., 0.20 for 20%): ");
                         }
                         double val = Double.parseDouble(scanner.nextLine());
-                        entity.applyScholarshipOrGrant(val);
-                        System.out.println("[ASSESSMENT] Updated Amount: PHP " + entity.calculateTuitionOrStipend());
+                        entity4.applyScholarshipOrGrant(val);
+                        System.out.println("[ASSESSMENT] Updated Amount: PHP "
+                                + entity4.calculateTuitionOrStipend());
                     }
                 }
-            break;
-            case "5": //not done
-                UniversityEntityOperations entity = selectEntity();
-                if (entity != null){ 
+                break;
+            }
+            case "5": {  //DONE
+                UniversityEntityOperations entity5 = selectEntity();
+
+                if (entity5 != null) {
                     System.out.print("Enter Payment Amount (PHP): ");
                     double amt = Double.parseDouble(scanner.nextLine());
-                    entity.processPayment(amt);
+                    if (amt > 0) {
+                        entity5.processPayment(amt);
+                    } else {
+                        System.out.println("[ERROR] Invalid payment amount.");
+                    }
                 }
-            break;
-            case "6": //not done
-                UniversityEntityOperations entity = selectEntity();
-                if (entity != null) {
-                    entity.issueTranscriptOrRecord();
-                    entity.approveClearance();
+                break;
+            }
+
+            case "6": {  //DONE
+                UniversityEntityOperations entity6 = selectEntity();
+                if (entity6 != null) {
+                    entity6.issueTranscriptOrRecord();
+                    entity6.approveClearance();
                 }
+                break;
+            }
             case "7": //I think its done
               UniversityEntityOperations target = selectEntity();
                 if (target != null) {
               System.out.println(target.getSpecialUpdateMenu());
               System.out.println("Option: ");
               String option = scanner.nextLine();
-		          String value = readLine("Update: ");
+		          System.out.print("Update: ");
+                  String value = scanner.nextLine();
 		          target.updateSpecialAttribute(option, value);
                 }
             break;
@@ -135,43 +147,43 @@ public class UniversityLegacySystem {
       database.add(entity);
     }
 
-    private static UniversityEntityOperations createEntity(String type, String id, String name){ // I think this needs to be double checked. it returns the specific type depending on the entered number
-        switch (type){
-          case "1": 
+private static UniversityEntityOperations createEntity(String type, String id, String name) {
+
+    switch (type) {
+        case "1":
             System.out.print("Course: ");
             String course = scanner.nextLine();
-            return new RegularUndergrad(id,name,course);
-          break;
-          case "2":
+            return new RegularUndergrad(id, name, course);
+
+        case "2":
             System.out.print("Thesis Topic: ");
             String thesisTopic = scanner.nextLine();
-            return new GraduateStudent(id,name,thesisTopic);
-          break;
-          case "3":
+            return new GraduateStudent(id, name, thesisTopic);
+
+        case "3":
             System.out.print("Home University: ");
             String homeUniversity = scanner.nextLine();
             System.out.print("Visa Status: ");
             String visaStatus = scanner.nextLine();
-            return new ExchangeStudent(id,name,homeUniversity,visaStatus);
-          break;
-          case "4":
+            return new ExchangeStudent(id, name, homeUniversity, visaStatus);
+
+        case "4":
             System.out.print("Assigned Course: ");
             String assignedCourse = scanner.nextLine();
-            return new TeachingAssistant(id,name,assignedCourse);
-          break;
-          default:
+            return new TeachingAssistant(id, name, assignedCourse);
+
+        default:
             System.out.print("Enter External Organization: ");
             String org = scanner.nextLine();
-            return new ExternalAuditor(id,name,org);
-        }
+            return new ExternalAuditor(id, name, org);
     }
+}
 
     private static void listRecords(){ 
          for (int i = 0; i < database.size(); i++) {
             System.out.println(i + ": " + database.get(i).getRecordSummary());
         }
     }
-
 
     public static UniversityEntityOperations selectEntity() {
        if (database.isEmpty()) {

@@ -79,7 +79,7 @@ public void approveClearance() {
 }
 
 
-@Override //NOT YET DONE
+@Override 
 public String getRecordSummary() {
 
 	return "[TA] " +
@@ -87,7 +87,7 @@ public String getRecordSummary() {
 	       " - " +
 	       getFullName() +
 	       " (" +
-	       assignedCourse +
+	       getAssignedCourse() +
 	       ")";
 }
 
@@ -103,10 +103,11 @@ public void updateSpecialAttribute(
     String value) {
 
 	if ("1".equals(option)) {
-		System.out.println(
-		    "Update Stipend Amount:  ."
-		);
 		this.monthlyStipend = Double.parseDouble(value);
+		System.out.println(
+		    "Update Stipend Amount: " + this.monthlyStipend + "."
+		);
+		
 		System.out.println("Updated successfully.");
 	} else {
 

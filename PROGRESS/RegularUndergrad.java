@@ -12,15 +12,10 @@ public class RegularUndergrad extends UniversityEntity {
         super(id, fullName);
 
         this.program = program;
-        this.discountRate = 0.0;
     }
 
     public String getProgram() {
         return program;
-    }
-
-    public double getDiscountRate() {
-        return discountRate;
     }
 
     @Override
@@ -79,7 +74,7 @@ public class RegularUndergrad extends UniversityEntity {
                 + miscellaneousFee;
 
         double finalBalance =
-                gross - (gross * discountRate);
+                gross - (gross * getDiscountRate());
 
         setBalance(finalBalance);
 
@@ -112,7 +107,7 @@ public class RegularUndergrad extends UniversityEntity {
             return;
         }
 
-        discountRate = percentage;
+        setDiscountRate(percentage);
 
         System.out.println(
             "[GRANT] Applied " +

@@ -4,31 +4,31 @@ import java.util.Map;
 
 public interface UniversityEntityOperations {
 
-    void registerToSystem();
+	void registerToSystem();
 
-    void enrollCourse(String courseCode, int units);
+	void enrollCourse(String courseCode, int units);
 
-    void dropCourse(String courseCode);
+	void dropCourse(String courseCode);
 
-    double calculateTuitionOrStipend();
+	double calculateTuitionOrStipend();
 
-    void processPayment(double amount);
+	void processPayment(double amount);
 
-    void applyScholarshipOrGrant(double value);
+	void applyScholarshipOrGrant(double value);
 
-    void issueTranscriptOrRecord();
+	void issueTranscriptOrRecord();
 
-    void approveClearance();
+	void approveClearance();
 
-    String getRecordSummary();
+	String getRecordSummary();
 
-    String getSpecialUpdateMenu();
+	String getSpecialUpdateMenu();
 
-    void updateSpecialAttribute(String option, String value);
+	void updateSpecialAttribute(String option, String value);
 
-    String getId();
+	String getId();
 
-    String getFullName();
+	String getFullName();
 }
 
 
@@ -39,171 +39,180 @@ public interface UniversityEntityOperations {
  */
 abstract class UniversityEntity implements UniversityEntityOperations {
 
-    private final String id;
-    private final String fullName;
+	private final String id;
+	private final String fullName;
 
-    private final Map<String, Integer> courses = new LinkedHashMap<>();
+	private final Map<String, Integer> courses = new LinkedHashMap<>();
 
-    private int totalUnits;
-    private double balance;
-    private double discountRate;
-    private boolean cleared;
+	private int totalUnits;
+	private double balance;
+	private double discountRate;
+	private boolean cleared;
 
-    protected UniversityEntity(String id, String fullName) {
-        this.id = id;
-        this.fullName = fullName;
-        this.totalUnits = 0;
-        this.balance = 0.0;
-        this.cleared = false;
-    }
+	protected UniversityEntity(String id, String fullName) {
+		this.id = id;
+		this.fullName = fullName;
+		this.totalUnits = 0;
+		this.balance = 0.0;
+		this.cleared = false;
+	}
 
-    @Override
-    public final String getId() {
-        return id;
-    }
+	@Override
+	public final String getId() {
+		return id;
+	}
 
-    @Override
-    public final String getFullName() {
-        return fullName;
-    }
+	@Override
+	public final String getFullName() {
+		return fullName;
+	}
 
-    protected final int getTotalUnits() {
-        return totalUnits;
-    }
+	protected final int getTotalUnits() {
+		return totalUnits;
+	}
 
-    protected final double getBalance() {
-        return balance;
-    }
-    
-    protected double getDiscountRate() {
-        return discountRate; 
-    }
+	protected final double getBalance() {
+		return balance;
+	}
 
-    protected final boolean isCleared() {
-        return cleared;
-    }
+	protected double getDiscountRate() {
+		return discountRate;
+	}
 
-    protected final void setBalance(double balance) {
-        this.balance = Math.max(0.0, balance);
-    }
+	protected void setDiscountRate(double discount) {
+		if (discount < 0) {
+			this.discountRate = 0.0;
+		} else if (discount > 100) {
+			this.discountRate = 100.00;
+		} else {
+			this.discountRate = discountRate;
+		}
+	}
+	protected final boolean isCleared() {
+		return cleared;
+	}
 
-    protected final void setCleared(boolean cleared) {
-        this.cleared = cleared;
-    }
+	protected final void setBalance(double balance) {
+		this.balance = Math.max(0.0, balance);
+	}
 
-    protected final void addBalance(double amount) {
-        this.balance += amount;
-    }
+	protected final void setCleared(boolean cleared) {
+		this.cleared = cleared;
+	}
 
-    protected final Map<String, Integer> getCourses() {
-        return Collections.unmodifiableMap(courses);
-    }
+	protected final void addBalance(double amount) {
+		this.balance += amount;
+	}
 
-    /*
-     * Centralized course validation
-     * This prevents duplicated enrollment logic
-     */
-    protected final boolean addCourse(String courseCode, int units, int maximumUnits) {
+	protected final Map<String, Integer> getCourses() {
+		return Collections.unmodifiableMap(courses);
+	}
 
-        if (courseCode == null || courseCode.trim().isEmpty()) {
-            System.out.println("[ERROR] Course code cannot be empty.");
-            return false;
-        }
+	/*
+	 * Centralized course validation
+	 * This prevents duplicated enrollment logic
+	 */
+	protected final boolean addCourse(String courseCode, int units, int maximumUnits) {
 
-        if (units <= 0) {
-            System.out.println("[ERROR] Units must be greater than zero.");
-            return false;
-        }
+		if (courseCode == null || courseCode.trim().isEmpty()) {
+			System.out.println("[ERROR] Course code cannot be empty.");
+			return false;
+		}
 
-        if (courses.containsKey(courseCode)) {
-            System.out.println("[ERROR] Course is already enrolled.");
-            return false;
-        }
+		if (units <= 0) {
+			System.out.println("[ERROR] Units must be greater than zero.");
+			return false;
+		}
 
-        if (totalUnits + units > maximumUnits) {
-            System.out.println("[ERROR] Maximum unit load (" +
-                    maximumUnits + ") exceeded for " + fullName);
-            return false;
-        }
+		if (courses.containsKey(courseCode)) {
+			System.out.println("[ERROR] Course is already enrolled.");
+			return false;
+		}
 
-        courses.put(courseCode, units);
-        totalUnits += units;
+		if (totalUnits + units > maximumUnits) {
+			System.out.println("[ERROR] Maximum unit load (" +
+			                   maximumUnits + ") exceeded for " + fullName);
+			return false;
+		}
 
-        return true;
-    }
+		courses.put(courseCode, units);
+		totalUnits += units;
 
-    /*
-     * Removes the actual number of units of the course
-     * This fixes the old hardcoded "totalUnits 3".
-     */
-    protected final boolean removeCourse(String courseCode) {
+		return true;
+	}
 
-        if (!courses.containsKey(courseCode)) {
-            return false;
-        }
+	/*
+	 * Removes the actual number of units of the course
+	 * This fixes the old hardcoded "totalUnits 3".
+	 */
+	protected final boolean removeCourse(String courseCode) {
 
-        int units = courses.remove(courseCode);
-        totalUnits -= units;
+		if (!courses.containsKey(courseCode)) {
+			return false;
+		}
 
-        return true;
-    }
+		int units = courses.remove(courseCode);
+		totalUnits -= units;
 
-    protected final String coursesAsString() {
-        if (courses.isEmpty()) {
-            return "None";
-        }
+		return true;
+	}
 
-        StringBuilder result = new StringBuilder();
+	protected final String coursesAsString() {
+		if (courses.isEmpty()) {
+			return "None";
+		}
 
-        for (Map.Entry<String, Integer> entry : courses.entrySet()) {
-            if (result.length() > 0) {
-                result.append(", ");
-            }
+		StringBuilder result = new StringBuilder();
 
-            result.append(entry.getKey())
-                  .append(" (")
-                  .append(entry.getValue())
-                  .append("u)");
-        }
+		for (Map.Entry<String, Integer> entry : courses.entrySet()) {
+			if (result.length() > 0) {
+				result.append(", ");
+			}
 
-        return result.toString();
-    }
+			result.append(entry.getKey())
+			.append(" (")
+			.append(entry.getValue())
+			.append("u)");
+		}
 
-    protected final boolean processStandardPayment(double amount) {
+		return result.toString();
+	}
 
-        if (amount <= 0) {
-            System.out.println("[ERROR] Invalid payment amount.");
-            return false;
-        }
+	protected final boolean processStandardPayment(double amount) {
 
-        balance -= amount;
+		if (amount <= 0) {
+			System.out.println("[ERROR] Invalid payment amount.");
+			return false;
+		}
 
-        if (balance < 0) {
-            balance = 0;
-        }
+		balance -= amount;
 
-        return true;
-    }
+		if (balance < 0) {
+			balance = 0;
+		}
 
-    protected final void printStandardClearance(String entityType) {
+		return true;
+	}
 
-        if (balance <= 0) {
-            cleared = true;
+	protected final void printStandardClearance(String entityType) {
 
-            System.out.println(
-                "[CLEARANCE] " + entityType + " " +
-                fullName + " is CLEARED."
-            );
+		if (balance <= 0) {
+			cleared = true;
 
-        } else {
-            cleared = false;
+			System.out.println(
+			    "[CLEARANCE] " + entityType + " " +
+			    fullName + " is CLEARED."
+			);
 
-            System.out.println(
-                "[CLEARANCE] HOLD: " +
-                fullName +
-                " still owes PHP " +
-                balance
-            );
-        }
-    }
+		} else {
+			cleared = false;
+
+			System.out.println(
+			    "[CLEARANCE] HOLD: " +
+			    fullName +
+			    " still owes PHP " +
+			    balance
+			);
+		}
+	}
 }

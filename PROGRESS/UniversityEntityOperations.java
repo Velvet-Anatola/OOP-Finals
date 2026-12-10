@@ -29,6 +29,8 @@ public interface UniversityEntityOperations {
 	String getId();
 
 	String getFullName();
+	
+	double getBalance();
 }
 
 
@@ -71,7 +73,7 @@ abstract class UniversityEntity implements UniversityEntityOperations {
 		return totalUnits;
 	}
 
-	protected final double getBalance() {
+	public double getBalance() {
 		return balance;
 	}
 

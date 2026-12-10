@@ -4,7 +4,7 @@ class ExternalAuditor extends UniversityEntity {
     private String organization;
     private ArrayList<String> auditedCourses = new ArrayList<String>();
     private double flatFeeBalance = 0.0;
-
+    private double partnerDiscount = 0.0;
     public ExternalAuditor(String id, String fullName, String organization){
         super(id, fullName);
         this.organization = organization;
@@ -23,8 +23,10 @@ class ExternalAuditor extends UniversityEntity {
 
     @Override //confused
     public void enrollCourse(String courseCode, int units) {
-        auditedCourses.add(courseCode + " [AUDIT]");
+        if (addCourse(courseCode, units, 100)) {
         System.out.println("[AUDIT] Added " + courseCode + " to audit list.");
+        }
+
     }
 
     @Override
@@ -39,8 +41,8 @@ class ExternalAuditor extends UniversityEntity {
 
     @Override //need to double check
     public double calculateTuitionOrStipend() {
-        flatFeeBalance = auditedCourses.size() * 2000.0;
-        setBalance(flatFeeBalance);
+        this.flatFeeBalance = getTotalUnits() * 2000.0;
+        setBalance(flatFeeBalance - (flatFeeBalance * partnerDiscount));
         return getBalance();
     }
 
@@ -53,14 +55,14 @@ class ExternalAuditor extends UniversityEntity {
 
     @Override //confused about this?
     public void applyScholarshipOrGrant(double percentage) {
-        flatFeeBalance -= (flatFeeBalance * percentage);
+        this.partnerDiscount = percentage;
         System.out.println("[BILLING] Corporate partner discount applied.");
     }
 
     @Override //not done
     public void issueTranscriptOrRecord() {
         System.out.println("=== CERTIFICATE OF ATTENDANCE (NO CREDIT): " + getFullName() + " ===");
-        System.out.println("Audited Courses: " + auditedCourses);
+        System.out.println("Audited Courses: " + getCourses() + " [AUDIT]");
     }
 
     @Override //not done
@@ -88,12 +90,11 @@ class ExternalAuditor extends UniversityEntity {
             String value) {
 
         if ("1".equals(option)) {
-                enrollCourse(value,0);
-            System.out.println("[INFO] " + value + " Added.");
+                enrollCourse(value,1);
+            
         }
         else if ("2".equals(option)) {
             dropCourse(value);
-            System.out.println("[INFO] " + value + " Dropped.");
             
         } else {
             System.out.println("[ERROR] Invalid update option.");

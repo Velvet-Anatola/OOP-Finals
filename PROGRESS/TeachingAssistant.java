@@ -1,7 +1,7 @@
 public class TeachingAssistant extends UniversityEntity {
 	private String assignedCourse;
 	private double tuitionBalance = 0.0;
-	private double monthlyStipend = 0.0;
+	private double monthlyStipend = 18000.0;
 
 	public TeachingAssistant(String id, String fullName, String assignedCourse) {
 		super(id, fullName);
@@ -76,7 +76,6 @@ public class TeachingAssistant extends UniversityEntity {
 			System.out.println("[CLEARANCE] HOLD: TA owes PHP " + tuitionBalance);
 		}
 	}
-
 
 	@Override
 	public String getRecordSummary() {

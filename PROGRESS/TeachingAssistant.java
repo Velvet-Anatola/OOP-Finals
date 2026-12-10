@@ -1,4 +1,3 @@
-
 public class TeachingAssistant extends UniversityEntity {
 	private String assignedCourse;
 	private double tuitionBalance = 0.0;
@@ -41,78 +40,77 @@ public class TeachingAssistant extends UniversityEntity {
 		}
 	}
 
-@Override
-public double calculateTuitionOrStipend() {
-	double grossTuition = (getTotalUnits() * 2800.0) + 6000.0;
-	tuitionBalance = grossTuition - monthlyStipend;
-	setBalance(tuitionBalance);
-	return getBalance();
-}
-
-@Override
-public void processPayment(double amount) {
-	if(processStandardPayment(amount)) {
-		System.out.println("[BILLING] TA Ledger adjusted by PHP " + amount + ". Net Balance: PHP " + tuitionBalance);
+	@Override
+	public double calculateTuitionOrStipend() {
+		double grossTuition = (getTotalUnits() * 2800.0) + 6000.0;
+		tuitionBalance = grossTuition - monthlyStipend;
+		setBalance(tuitionBalance);
+		return getBalance();
 	}
-}
 
-@Override //NOT YET DONE
-public void applyScholarshipOrGrant(double percentage) {
-	monthlyStipend += (monthlyStipend * percentage);
-	System.out.println("[PAYROLL] Increased TA stipend to PHP " + monthlyStipend);
-}
-
-@Override
-public void issueTranscriptOrRecord() {
-	System.out.println("=== TA RECORD: " + getFullName() + " (Assisting: " + assignedCourse + ") ===");
-	System.out.println("Enrolled: " + coursesAsString() + " | Net Ledger: PHP " + tuitionBalance);
-}
-
-@Override //NOT YET DONE
-public void approveClearance() {
-	if (tuitionBalance <= 0) {
-		setCleared(true);
-		System.out.println("[CLEARANCE] TA " + getFullName() + " cleared.");
-	} else {
-		System.out.println("[CLEARANCE] HOLD: TA owes PHP " + tuitionBalance);
+	@Override
+	public void processPayment(double amount) {
+		if(processStandardPayment(amount)) {
+			System.out.println("[BILLING] TA Ledger adjusted by PHP " + amount + ". Net Balance: PHP " + tuitionBalance);
+		}
 	}
-}
 
-
-@Override 
-public String getRecordSummary() {
-
-	return "[TA] " +
-	       getId() +
-	       " - " +
-	       getFullName() +
-	       " (" +
-	       getAssignedCourse() +
-	       ")";
-}
-
-@Override
-public String getSpecialUpdateMenu() {
-
-	return "1. Update Stipend Amount";
-}
-
-@Override
-public void updateSpecialAttribute(
-    String option,
-    String value) {
-
-	if ("1".equals(option)) {
-		this.monthlyStipend = Double.parseDouble(value);
-		System.out.println(
-		    "Update Stipend Amount: " + this.monthlyStipend + "."
-		);
-		
-		System.out.println("Updated successfully.");
-	} else {
-
-		System.out.println("[ERROR] Invalid update option.");
+	@Override //NOT YET DONE
+	public void applyScholarshipOrGrant(double percentage) {
+		monthlyStipend += (monthlyStipend * percentage);
+		System.out.println("[PAYROLL] Increased TA stipend to PHP " + monthlyStipend);
 	}
-}
 
+	@Override
+	public void issueTranscriptOrRecord() {
+		System.out.println("=== TA RECORD: " + getFullName() + " (Assisting: " + assignedCourse + ") ===");
+		System.out.println("Enrolled: " + coursesAsString() + " | Net Ledger: PHP " + tuitionBalance);
+	}
+
+	@Override //NOT YET DONE
+	public void approveClearance() {
+		if (tuitionBalance <= 0) {
+			setCleared(true);
+			System.out.println("[CLEARANCE] TA " + getFullName() + " cleared.");
+		} else {
+			System.out.println("[CLEARANCE] HOLD: TA owes PHP " + tuitionBalance);
+		}
+	}
+
+
+	@Override
+	public String getRecordSummary() {
+
+		return "[TA] " +
+		       getId() +
+		       " - " +
+		       getFullName() +
+		       " (" +
+		       getAssignedCourse() +
+		       ")";
+	}
+
+	@Override
+	public String getSpecialUpdateMenu() {
+
+		return "1. Update Stipend Amount";
+	}
+
+	@Override
+	public void updateSpecialAttribute(
+	    String option,
+	    String value) {
+
+		if ("1".equals(option)) {
+			this.monthlyStipend = Double.parseDouble(value);
+			System.out.println(
+			    "Update Stipend Amount: " + this.monthlyStipend + "."
+			);
+
+			System.out.println("Updated successfully.");
+		} else {
+
+			System.out.println("[ERROR] Invalid update option.");
+		}
+	}
 }

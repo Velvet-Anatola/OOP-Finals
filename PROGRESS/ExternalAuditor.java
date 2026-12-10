@@ -77,7 +77,7 @@ class ExternalAuditor extends UniversityEntity {
                 getFullName();
     }
 
-    @Override //double check
+    @Override
     public String getSpecialUpdateMenu(){
         return "1. Add Audited Course\n2. Remove Audited Course";
     }

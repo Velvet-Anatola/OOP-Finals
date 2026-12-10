@@ -85,7 +85,7 @@ abstract class UniversityEntity implements UniversityEntityOperations {
 		} else if (discount > 100) {
 			this.discountRate = 100.00;
 		} else {
-			this.discountRate = discountRate;
+			this.discountRate = discount;
 		}
 	}
 	protected final boolean isCleared() {

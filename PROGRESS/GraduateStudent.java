@@ -103,7 +103,7 @@ class GraduateStudent extends UniversityEntity {
         if ("1".equals(option)) {
             this.thesisTopic = value.trim();
           
-            System.out.println("New Thesis topic: " + this.thesisTopic + ")" ;
+            System.out.println("New Thesis topic: " + this.thesisTopic) ;
             
             System.out.println("Updated successfully.");
 

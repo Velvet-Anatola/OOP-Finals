@@ -53,15 +53,11 @@ public class UniversitySystemv2 {
                             System.out.print("Enter flat research grant in PHP: ");
                         } else if (entity4 instanceof ExternalAuditor) {
                             System.out.print("Enter partner discount rate (e.g., 0.20 for 20%): ");
-                            ExternalAuditor check = (ExternalAuditor)entity4;
-                            double val = Double.parseDouble(scanner.nextLine());
-                            check.applyScholarshipOrGrant(val);
-                            System.out.println("[ASSESSMENT] Updated Amount: PHP " + check.getFlatFeeBalance());
                             break;
                         } else if (entity4 instanceof TeachingAssistant) {
                             System.out.print("[ERROR] Scholarship or grant not applicable. ");
                             break;
-                        }else {
+                        } else {
                             System.out.print("Enter discount rate (e.g., 0.20 for 20%): ");
                         }
                         double val = Double.parseDouble(scanner.nextLine());

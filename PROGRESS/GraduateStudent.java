@@ -3,11 +3,13 @@ import java.util.Scanner;
 class GraduateStudent extends UniversityEntity {
   private String thesisTopic;
   private double researchGrant;
+  private bool grantApplied;
   
   public GraduateStudent(String id, String fullName, String thesisTopic){
     super(id, fullName);
     this.thesisTopic = thesisTopic;
     this.researchGrant = 0.0;
+    this.grantApplied = false;
   }
   
   public String getThesisTopic(){ return thesisTopic;  }
@@ -45,8 +47,11 @@ class GraduateStudent extends UniversityEntity {
         double ratePerUnit = 2800.0;
         double labAndLibraryFee = 6000.0;
         double gross = (getTotalUnits() * ratePerUnit) +  labAndLibraryFee;
-        setBalance(gross - researchGrant);
-
+        if (grantApplied) {
+          setBalance(gross - researchGrant);
+        } else {
+          setBalance(gross);
+        ]
         return getBalance();
     }
 
@@ -64,11 +69,11 @@ class GraduateStudent extends UniversityEntity {
 
   @Override
     public void applyScholarshipOrGrant(double flatAmount) {
-      if (flatAmount < 0){
-        System.out.println("[ERROR] Grant amount cannot be negative");
+      if (flatAmount <= 0){
+        System.out.println("[ERROR] Grant amount must be greater than 0.");
         return;
       }
-        researchGrant = flatAmount;
+        grantApplied = true;
         System.out.println("[GRANT] Applied research grant of PHP " + flatAmount + " to " + getFullName());
     }
 

@@ -4,7 +4,6 @@ class ExternalAuditor extends UniversityEntity {
     private String organization;
     private ArrayList<String> auditedCourses = new ArrayList<String>();
     private double flatFeeBalance = 0.0;
-    private double partnerDiscount = 0.0;
     public ExternalAuditor(String id, String fullName, String organization){
         super(id, fullName);
         this.organization = organization;
@@ -42,7 +41,7 @@ class ExternalAuditor extends UniversityEntity {
     @Override //need to double check
     public double calculateTuitionOrStipend() {
         this.flatFeeBalance = getTotalUnits() * 2000.0;
-        setBalance(flatFeeBalance - (flatFeeBalance * partnerDiscount));
+        setBalance(flatFeeBalance - (flatFeeBalance * getDiscountRate()));
         return getBalance();
     }
 
@@ -55,7 +54,7 @@ class ExternalAuditor extends UniversityEntity {
 
     @Override //confused about this?
     public void applyScholarshipOrGrant(double percentage) {
-        this.partnerDiscount = percentage;
+        setDiscountRate(percentage);
         System.out.println("[BILLING] Corporate partner discount applied.");
     }
 

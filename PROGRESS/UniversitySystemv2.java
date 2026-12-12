@@ -43,6 +43,9 @@ public class UniversitySystemv2 {
                 if (entity4 != null) {
                     double initialDue = entity4.calculateTuitionOrStipend();
                     System.out.println("[ASSESSMENT] Initial Computed Amount: PHP " + initialDue);
+					if (entity4 instanceof GraduateStudent) {
+                            System.out.println("Grant Amount: PHP " + getResearchGrant());
+                        }
                     System.out.print("Apply Grant/Discount? (y/n): ");
                     String answer = scanner.nextLine();
                     if (answer.equalsIgnoreCase("y")) {

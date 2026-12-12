@@ -126,6 +126,19 @@ This repository contains the final project for Object-Oriented Programming (OOP)
 
 **Contributor:** Angelo
 
+
+---
+
+### December 13, 2026 – New Issue found
+
+**Time:** 3:00 AM
+
+- [ ] External Auditor Enrollment
+- [ ] External Auditor Discount
+
+**Contributor:** Angelo
+
+
 ---
 
 ## Overall Pending Tasks
@@ -181,3 +194,5 @@ This repository contains the final project for Object-Oriented Programming (OOP)
 
 **Last Updated:** December 7, 2026  
 **Project:** OOP Finals – University Management System
+
+

@@ -151,7 +151,8 @@ This repository contains the final project for Object-Oriented Programming (OOP)
 **Time:** 5:00 AM
 
 - [ ] Created useGrant() on `GraduateStudent.java`
-- [ ] 
+- [ ] Created addTotalPayment() on `UniversityEntity.java`
+- [ ] Created getTotalPayment() on `UniversityEntity.java`
 
 **Contributor:** Angelo
 

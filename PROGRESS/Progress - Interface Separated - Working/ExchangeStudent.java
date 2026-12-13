@@ -6,7 +6,7 @@ class ExchangeStudent extends UniversityEntity implements CourseEnrollment, Bill
 	public ExchangeStudent(String id, String fullName, String homeUniversity, String visaStatus) {
 		super(id, fullName);
 		this.homeUniversity = homeUniversity;
-		this.visaStatus = visaStatus;
+		this.visaStatus = visaStatus.trim();
 	}
 
 	public String getHomeUniversity() {
@@ -29,8 +29,9 @@ class ExchangeStudent extends UniversityEntity implements CourseEnrollment, Bill
 			return;
 		}
 		if (addCourse(courseCode, units, 24)) {
-			System.out.println("[ENROLL] Added " + courseCode + " to " + getFullName());
+			System.out.println("[ENROLL] Added " + courseCode.toUpperCase() + " to " + getFullName());
 		}
+		calculateTuitionOrStipend();
 	}
 
 	@Override
@@ -56,17 +57,18 @@ class ExchangeStudent extends UniversityEntity implements CourseEnrollment, Bill
 		double adminFee = 5000.0;
 		double foreignStudentSurcharge = 7500.0;
 		double discounted = foreignStudentSurcharge - (foreignStudentSurcharge * getDiscountRate());
-
-		setBalance(adminFee + discounted);
-
+		setBalance((adminFee + discounted) - getTotalPayment());
 		return getBalance();
 	}
 
 	@Override
 	public void processPayment(double amount) {
 		if (processStandardPayment(amount)) {
-			System.out.println("[BILLING] Foreign wire/cash payment of PHP "
-			                   + amount + ". Remaining: PHP " + getBalance());
+			System.out.println(
+			    "[BILLING] Foreign wire/cash payment of PHP "
+			     + amount 
+			     + ". Remaining: PHP " 
+			     + calculateTuitionOrStipend());
 		}
 	}
 
@@ -97,6 +99,7 @@ class ExchangeStudent extends UniversityEntity implements CourseEnrollment, Bill
 
 	@Override
 	public void approveClearance() {
+	    calculateTuitionOrStipend();
 		if (getBalance() <= 0 && getVisaStatus().equalsIgnoreCase("ACTIVE")) {
 			setCleared(true);
 			System.out.println("[CLEARANCE] Exchange student cleared for departure/exams.");

@@ -144,6 +144,19 @@ This repository contains the final project for Object-Oriented Programming (OOP)
 - [x] Updated Java files.
 
 
+---
+
+### December 14, 2026 – Updates
+
+**Time:** 5:00 AM
+
+- [ ] Created useGrant() on `GraduateStudent.java`
+- [ ] 
+
+**Contributor:** Angelo
+
+**Time:** 5:00 AM 
+
 
 ---
 

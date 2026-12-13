@@ -27,26 +27,26 @@ public class UniversitySystemv2 {
 			switch (choice) {
 			case "1":
 				listRecords();
-				break; //done
+				break;
 			case "2":
 				registration();
 				break;
-			case "3":  // I think this doesn't need to be changed
+			case "3":
 				UniversityEntity entity = selectEntity();
 				if (entity != null) {
-				    if (entity instanceof CourseEnrollment){
-					System.out.print("Course Code (e.g., IT202): ");
-					String code = scanner.nextLine();
-					System.out.print("Units: ");
-					int units = Integer.parseInt(scanner.nextLine());
-					((CourseEnrollment)entity).enrollCourse(code, units);
-				    }
-				    else {
-				        System.out.print("[ERROR] Not Applicable to this Account");
-				    }
+					if (entity instanceof CourseEnrollment) {
+						System.out.print("Course Code (e.g., IT202): ");
+						String code = scanner.nextLine();
+						System.out.print("Units: ");
+						int units = Integer.parseInt(scanner.nextLine());
+						((CourseEnrollment)entity).enrollCourse(code, units);
+					}
+					else {
+						System.out.print("[ERROR] Not Applicable to this Account");
+					}
 				}
 				break;
-			case "4": { //DONE
+			case "4":
 				UniversityEntity entity4 = selectEntity();
 				if (entity4 != null) {
 					double initialDue = ((Billing)entity4).calculateTuitionOrStipend();
@@ -60,12 +60,14 @@ public class UniversitySystemv2 {
 					if (answer.equalsIgnoreCase("y")) {
 						if (entity4 instanceof GraduateStudent) {
 							System.out.print("Enter flat research grant in PHP: ");
-						} else if (entity4 instanceof ExternalAuditor) {
-							System.out.print("Enter partner discount rate (e.g., 0.20 for 20%): ");
+							double val = Double.parseDouble(scanner.nextLine());
+							((Grant)entity4).applyGrant(val);
 							break;
 						} else if (entity4 instanceof TeachingAssistant) {
-							System.out.print("[ERROR] Scholarship or grant not applicable. ");
+							System.out.print("[ERROR] Scholarship or Grant not applicable. ");
 							break;
+						} else if (entity4 instanceof ExternalAuditor) {
+							System.out.print("Enter partner discount rate (e.g., 0.20 for 20%: ");
 						} else {
 							System.out.print("Enter discount rate (e.g., 0.20 for 20%): ");
 						}
@@ -76,11 +78,19 @@ public class UniversitySystemv2 {
 					}
 				}
 				break;
-			}
-			case "5": 
+			case "5":
 				UniversityEntity entity5 = selectEntity();
-
 				if (entity5 != null) {
+                ((Billing)entity5).calculateTuitionOrStipend();
+					if (entity5 instanceof GraduateStudent) {
+						System.out.print("Use Grant as payment?(y/n): ");
+						String option = scanner.nextLine();
+						if (option.equalsIgnoreCase("y")) {
+						((GraduateStudent)entity5).useGrant();
+						}
+					}
+                    if (entity5.getBalance() <= 0) { break; }
+                    
 					System.out.print("Enter Payment Amount (PHP): ");
 					double amt = Double.parseDouble(scanner.nextLine());
 					if (amt > 0) {
@@ -90,21 +100,22 @@ public class UniversitySystemv2 {
 					}
 				}
 				break;
-			
 
-			case "6": 
+
+			case "6":
 				UniversityEntity entity6 = selectEntity();
 				if (entity6 != null) {
+				    ((Billing)entity6).calculateTuitionOrStipend();
 					((Record)entity6).issueTranscriptOrRecord();
 					((Clearance)entity6).approveClearance();
 				}
 				break;
-			
+
 			case "7":
 				UniversityEntity target = selectEntity();
 				if (target != null) {
 					System.out.println(((SpecialUpdate)target).getSpecialUpdateMenu());
-					System.out.println("Option: ");
+					System.out.print("Option: ");
 					String option = scanner.nextLine();
 					System.out.print("Update: ");
 					String value = scanner.nextLine();
@@ -117,14 +128,14 @@ public class UniversitySystemv2 {
 				break;
 			default:
 				System.out.println("Invalid option.");
-			} //switch closing bracket
+			}
 		}
 		scanner.close();
 	}
 
 	private static void mainMenu() {
 		System.out.println("\n=======================================================");
-		System.out.println("   UNIVERSITY ENROLLMENT & BILLING SYSTEM (LEGACY v1)  ");
+		System.out.println("        UNIVERSITY ENROLLMENT & BILLING SYSTEM ");
 		System.out.println("=======================================================");
 		System.out.println("1. List All Registered Records");
 		System.out.println("2. Register New Person");
@@ -156,7 +167,7 @@ public class UniversitySystemv2 {
 		if (id.isEmpty() || name.isEmpty()) {
 			System.out.println("[NOTICE] ID or Name cannot be empty");
 			return;
-		} else if (database.contains(id)) { //this is a logic error // original conditional: else if (id.contains(id)) | new conditional calls arraylist contains function, referencing database where all entities are stored
+		} else if (database.contains(id)) { //ISSUE
 			System.out.println("[NOTICE] ID number already exists in the system");
 			return;
 		}

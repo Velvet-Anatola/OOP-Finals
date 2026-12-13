@@ -1,8 +1,7 @@
 import java.util.ArrayList;
 
-class ExternalAuditor extends UniversityEntity implements CourseEnrollment, Billing, SpecialUpdate, Clearance, Record{
+class ExternalAuditor extends UniversityEntity implements CourseEnrollment, Billing, Scholarship, SpecialUpdate, Clearance, Record{
     private String organization;
-    private ArrayList<String> auditedCourses = new ArrayList<String>();
     private double flatFeeBalance = 0.0;
     public ExternalAuditor(String id, String fullName, String organization){
         super(id, fullName);
@@ -10,7 +9,6 @@ class ExternalAuditor extends UniversityEntity implements CourseEnrollment, Bill
     }
   
     public String getOrganization(){ return organization; }
-    public ArrayList<String> getAudits() { return (auditedCourses); }
     public double getFlatFeeBalance(){ return flatFeeBalance;}
 
 
@@ -20,12 +18,12 @@ class ExternalAuditor extends UniversityEntity implements CourseEnrollment, Bill
         System.out.println("[REG] External Auditor " + getFullName() + " from " + organization);
     }
 
-    @Override //confused
+    @Override
     public void enrollCourse(String courseCode, int units) {
         if (addCourse(courseCode, units, 100)) {
-        System.out.println("[AUDIT] Added " + courseCode + " to audit list.");
+        System.out.println("[AUDIT] Added " + courseCode.toUpperCase() + " to audit list.");
         }
-
+        calculateTuitionOrStipend();
     }
 
     @Override
@@ -38,38 +36,46 @@ class ExternalAuditor extends UniversityEntity implements CourseEnrollment, Bill
         }
     }
 
-    @Override //need to double check
+    @Override
     public double calculateTuitionOrStipend() {
         this.flatFeeBalance = getTotalUnits() * 2000.0;
-        setBalance(flatFeeBalance - (flatFeeBalance * getDiscountRate()));
+        double calculation = flatFeeBalance - (flatFeeBalance * getDiscountRate());
+        setBalance(calculation - getTotalPayment());
         return getBalance();
     }
 
-    @Override //need to double check
+    @Override
     public void processPayment(double amount) {
         if (processStandardPayment(amount)) {
-        System.out.println("[BILLING] Audit fee paid: PHP " + amount + ". Remaining: PHP " + flatFeeBalance);
+        System.out.println("[BILLING] Audit fee paid: PHP " + amount + ". Remaining: PHP " + calculateTuitionOrStipend());
         }
     }
 
-/*    @Override //confused about this?
-    public void applyScholarshipOrGrant(double percentage) {
+    @Override
+    public void applyScholarship(double percentage) {
+        if (percentage < 0 || percentage > 1) {
+			System.out.println("[ERROR] Discount must be between 0.00 and 1.00.");
+			return;
+		}
+        
         setDiscountRate(percentage);
         System.out.println("[BILLING] Corporate partner discount applied.");
     }
-*/
-    @Override //not done
+
+    @Override
     public void issueTranscriptOrRecord() {
         System.out.println("=== CERTIFICATE OF ATTENDANCE (NO CREDIT): " + getFullName() + " ===");
-        System.out.println("Audited Courses: " + getCourses() + " [AUDIT]");
+        System.out.println("Audited Courses: " + coursesAsString() + " [AUDIT]");
     }
 
-    @Override //not done
+    @Override
     public void approveClearance() {
-        System.out.println("[CLEARANCE] Library/Campus pass " + (flatFeeBalance <= 0 ? "ACTIVE" : "SUSPENDED"));
+        boolean clear = calculateTuitionOrStipend() <= 0;
+        setCleared(clear);
+        System.out.println("[CLEARANCE] Library/Campus pass " + (clear ? "ACTIVE" : "SUSPENDED"));
     }
 
-      @Override //not done
+      @Override
     public String getRecordSummary() {
 
         return "[AUDITOR] " +
@@ -83,7 +89,7 @@ class ExternalAuditor extends UniversityEntity implements CourseEnrollment, Bill
         return "1. Add Audited Course\n2. Remove Audited Course";
     }
 
-    @Override //double check
+    @Override
     public void updateSpecialAttribute(
             String option,
             String value) {

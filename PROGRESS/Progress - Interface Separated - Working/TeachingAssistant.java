@@ -26,9 +26,10 @@ public class TeachingAssistant extends UniversityEntity implements CourseEnrollm
 
 	@Override
 	public void enrollCourse(String courseCode, int unit) {
-		if (addCourse(courseCode, unit, 24)) {//not sure if it's 24 units -angelo
-			System.out.println("[ENROLL] TA " + getFullName() + " enrolled in " + courseCode);
+		if (addCourse(courseCode, unit, 24)) {
+			System.out.println("[ENROLL] TA " + getFullName() + " enrolled in " + courseCode.toUpperCase());
 		}
+		calculateTuitionOrStipend();
 	}
 
 	@Override
@@ -41,22 +42,22 @@ public class TeachingAssistant extends UniversityEntity implements CourseEnrollm
 	}
 
 	@Override
-	public double calculateTuitionOrStipend() {
+	public double calculateTuitionOrStipend() { //PENDING
 		double grossTuition = (getTotalUnits() * 2800.0) + 6000.0;
 		tuitionBalance = grossTuition - monthlyStipend;
-		setBalance(tuitionBalance);
+		setBalance(tuitionBalance - getTotalPayment());
 		return getBalance();
 	}
 
 	@Override
 	public void processPayment(double amount) {
 		if(processStandardPayment(amount)) {
-			System.out.println("[BILLING] TA Ledger adjusted by PHP " + amount + ". Net Balance: PHP " + tuitionBalance);
+			System.out.println("[BILLING] TA Ledger adjusted by PHP " + amount + ". Net Balance: PHP " + calculateTuitionOrStipend());
 		}
 	}
 
-	@Override //NOT YET DONE
-	public void applyScholarship(double percentage) {
+	@Override
+	public void applyScholarship(double percentage) { //PENDING
 		monthlyStipend += (monthlyStipend * percentage);
 		System.out.println("[PAYROLL] Increased TA stipend to PHP " + monthlyStipend);
 	}
@@ -64,16 +65,18 @@ public class TeachingAssistant extends UniversityEntity implements CourseEnrollm
 	@Override
 	public void issueTranscriptOrRecord() {
 		System.out.println("=== TA RECORD: " + getFullName() + " (Assisting: " + assignedCourse + ") ===");
-		System.out.println("Enrolled: " + coursesAsString() + " | Net Ledger: PHP " + tuitionBalance);
+		System.out.println("Enrolled: " + coursesAsString() + " | Net Ledger: PHP " + calculateTuitionOrStipend());
 	}
 
-	@Override //NOT YET DONE
+	@Override 
 	public void approveClearance() {
-		if (tuitionBalance <= 0) {
+	    double balance = calculateTuitionOrStipend();
+		if (balance <= 0) {
 			setCleared(true);
 			System.out.println("[CLEARANCE] TA " + getFullName() + " cleared.");
 		} else {
-			System.out.println("[CLEARANCE] HOLD: TA owes PHP " + tuitionBalance);
+		    setCleared(false);
+			System.out.println("[CLEARANCE] HOLD: TA owes PHP " + balance);
 		}
 	}
 
@@ -105,7 +108,6 @@ public class TeachingAssistant extends UniversityEntity implements CourseEnrollm
 			System.out.println(
 			    "Update Stipend Amount: " + this.monthlyStipend + "."
 			);
-
 			System.out.println("Updated successfully.");
 		} else {
 

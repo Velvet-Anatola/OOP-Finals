@@ -133,8 +133,8 @@ This repository contains the final project for Object-Oriented Programming (OOP)
 
 **Time:** 3:00 AM
 
-- [ ] External Auditor Enrollment
-- [ ] External Auditor Discount
+- [x] External Auditor Enrollment
+- [x] External Auditor Discount
 
 **Contributor:** Angelo
 
@@ -150,9 +150,9 @@ This repository contains the final project for Object-Oriented Programming (OOP)
 
 **Time:** 5:00 AM
 
-- [ ] Created useGrant() on `GraduateStudent.java`
-- [ ] Created addTotalPayment() on `UniversityEntity.java`
-- [ ] Created getTotalPayment() on `UniversityEntity.java`
+- [x] Created useGrant() on `GraduateStudent.java`
+- [x] Created addTotalPayment() on `UniversityEntity.java`
+- [x] Created getTotalPayment() on `UniversityEntity.java`
 
 **Contributor:** Angelo
 
@@ -164,18 +164,18 @@ This repository contains the final project for Object-Oriented Programming (OOP)
 ## Overall Pending Tasks
 
 ### Class Implementation
-- [ ] Complete `GraduateStudent.java`.
-- [ ] Complete `ExchangeStudent.java`.
-- [ ] Complete `TeachingAssistant.java`.
-- [ ] Complete `ExternalAuditor.java`.
-- [ ] Implement `UniversityLegacySystem.java`.
+- [x] Complete `GraduateStudent.java`.
+- [x] Complete `ExchangeStudent.java`.
+- [x] Complete `TeachingAssistant.java`.
+- [x] Complete `ExternalAuditor.java`.
+- [ ] Implement `UniversitySystemv2.java`.
 
 ### Code Refactoring
-- [ ] Remove obsolete refactoring files.
+- [x] Remove obsolete refactoring files.
 - [ ] Review inheritance and polymorphism.
-- [ ] Check encapsulation and access modifiers.
-- [ ] Remove duplicate attributes and methods.
-- [ ] Complete all overridden methods.
+- [x] Check encapsulation and access modifiers.
+- [x] Remove duplicate attributes and methods.
+- [x] Complete all overridden methods.
 
 ### Testing and Finalization
 - [ ] Test individual class implementations.

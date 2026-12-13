@@ -41,14 +41,17 @@ abstract class UniversityEntity{
 	private final Map<String, Integer> courses = new LinkedHashMap<>();
 
 	private int totalUnits;
+	private double totalPayment;
 	private double balance;
 	private double discountRate;
 	private boolean cleared;
+	
 
 	protected UniversityEntity(String id, String fullName) {
 		this.id = id;
 		this.fullName = fullName;
 		this.totalUnits = 0;
+		this.totalPayment = 0;
 		this.balance = 0.0;
 		this.cleared = false;
 	}
@@ -71,6 +74,10 @@ abstract class UniversityEntity{
 	public double getBalance() {
 		return balance;
 	}
+	
+	protected final void setBalance(double balance) {
+		this.balance = Math.max(0.0, balance);
+	}
 
 	protected double getDiscountRate() {
 		return discountRate;
@@ -89,10 +96,15 @@ abstract class UniversityEntity{
 	protected final boolean isCleared() {
 		return cleared;
 	}
-
-	protected final void setBalance(double balance) {
-		this.balance = Math.max(0.0, balance);
+	
+	protected final void addTotalPayment(double payment){
+	    this.totalPayment += payment;
 	}
+	
+	protected double getTotalPayment(){
+	    return totalPayment;
+	}
+
 
 	protected final void setCleared(boolean cleared) {
 		this.cleared = cleared;
@@ -111,7 +123,7 @@ abstract class UniversityEntity{
 	 * This prevents duplicated enrollment logic
 	 */
 	protected final boolean addCourse(String courseCode, int units, int maximumUnits) {
-
+        courseCode = courseCode.trim().toUpperCase(); 
 		if (courseCode == null || courseCode.trim().isEmpty()) {
 			System.out.println("[ERROR] Course code cannot be empty.");
 			return false;
@@ -177,12 +189,14 @@ abstract class UniversityEntity{
 	}
 
 	protected final boolean processStandardPayment(double amount) {
-
 		if (amount <= 0) {
 			System.out.println("[ERROR] Invalid payment amount.");
 			return false;
+		}if (amount > balance){
+		    System.out.println("[ERROR] Payment Exceeds the remaining balance: " + balance);
+		    return false;
 		}
-
+        addTotalPayment(amount);
 		balance -= amount;
 
 		if (balance < 0) {

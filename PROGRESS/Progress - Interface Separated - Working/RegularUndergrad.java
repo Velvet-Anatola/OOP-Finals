@@ -1,4 +1,3 @@
-
 public class RegularUndergrad extends UniversityEntity implements CourseEnrollment, Billing, Scholarship, SpecialUpdate, Clearance, Record{
 
     private final String program;
@@ -35,14 +34,14 @@ public class RegularUndergrad extends UniversityEntity implements CourseEnrollme
     public void enrollCourse(String courseCode, int units) {
 
         if (addCourse(courseCode, units, 24)) {
-
             System.out.println(
                 "[ENROLL] Added " +
-                courseCode +
+                courseCode.toUpperCase() +
                 " to " +
                 getFullName()
             );
         }
+        calculateTuitionOrStipend();
     }
 
     @Override
@@ -76,21 +75,21 @@ public class RegularUndergrad extends UniversityEntity implements CourseEnrollme
         double finalBalance =
                 gross - (gross * getDiscountRate());
 
-        setBalance(finalBalance);
+        setBalance(finalBalance - getTotalPayment());
 
         return getBalance();
     }
 
     @Override
     public void processPayment(double amount) {
-
+        calculateTuitionOrStipend();
         if (processStandardPayment(amount)) {
 
             System.out.println(
                 "[BILLING] Payment of PHP " +
                 amount +
                 " received. Remaining balance: PHP " +
-                getBalance()
+                calculateTuitionOrStipend()
             );
         }
     }
@@ -148,7 +147,7 @@ public class RegularUndergrad extends UniversityEntity implements CourseEnrollme
 
     @Override
     public void approveClearance() {
-
+        calculateTuitionOrStipend();
         printStandardClearance("Undergrad");
     }
 

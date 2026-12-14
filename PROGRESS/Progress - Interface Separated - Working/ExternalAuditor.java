@@ -1,6 +1,6 @@
 import java.util.ArrayList;
 
-class ExternalAuditor extends UniversityEntity implements CourseEnrollment, Billing, Scholarship, SpecialUpdate, Clearance, Record{
+class ExternalAuditor extends UniversityEntity implements Billing, SpecialUpdate, Clearance, Record{
     private String organization;
     private double flatFeeBalance = 0.0;
     public ExternalAuditor(String id, String fullName, String organization){
@@ -12,22 +12,14 @@ class ExternalAuditor extends UniversityEntity implements CourseEnrollment, Bill
     public double getFlatFeeBalance(){ return flatFeeBalance;}
 
 
-
-    @Override
-    public void registerToSystem() {
-        System.out.println("[REG] External Auditor " + getFullName() + " from " + organization);
-    }
-
-    @Override
-    public void enrollCourse(String courseCode, int units) {
+    private void addAuditCourse(String courseCode, int units) {
         if (addCourse(courseCode, units, 100)) {
         System.out.println("[AUDIT] Added " + courseCode.toUpperCase() + " to audit list.");
         }
         calculateTuitionOrStipend();
     }
 
-    @Override
-    public void dropCourse(String courseCode) {
+    private void removeAuditCourse(String courseCode) {
            if (removeCourse(courseCode)) {
         System.out.println("[AUDIT] Removed " + courseCode);
         }else {
@@ -35,6 +27,12 @@ class ExternalAuditor extends UniversityEntity implements CourseEnrollment, Bill
             System.out.println("[WARN] Course not found.");
         }
     }
+
+    @Override
+    public void registerToSystem() {
+        System.out.println("[REG] External Auditor " + getFullName() + " from " + organization);
+    }
+
 
     @Override
     public double calculateTuitionOrStipend() {
@@ -51,7 +49,7 @@ class ExternalAuditor extends UniversityEntity implements CourseEnrollment, Bill
         }
     }
 
-    @Override
+/*    @Override
     public void applyScholarship(double percentage) {
         if (percentage < 0 || percentage > 1) {
 			System.out.println("[ERROR] Discount must be between 0.00 and 1.00.");
@@ -61,7 +59,7 @@ class ExternalAuditor extends UniversityEntity implements CourseEnrollment, Bill
         setDiscountRate(percentage);
         System.out.println("[BILLING] Corporate partner discount applied.");
     }
-
+*/
     @Override
     public void issueTranscriptOrRecord() {
         System.out.println("=== CERTIFICATE OF ATTENDANCE (NO CREDIT): " + getFullName() + " ===");
@@ -95,11 +93,11 @@ class ExternalAuditor extends UniversityEntity implements CourseEnrollment, Bill
             String value) {
 
         if ("1".equals(option)) {
-                enrollCourse(value,1);
+                addAuditCourse(value,1);
             
         }
         else if ("2".equals(option)) {
-            dropCourse(value);
+            removeAuditCourse(value);
             
         } else {
             System.out.println("[ERROR] Invalid update option.");

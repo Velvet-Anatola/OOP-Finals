@@ -118,10 +118,6 @@ abstract class UniversityEntity{
 		return Collections.unmodifiableMap(courses);
 	}
 
-	/*
-	 * Centralized course validation
-	 * This prevents duplicated enrollment logic
-	 */
 	protected final boolean addCourse(String courseCode, int units, int maximumUnits) {
         courseCode = courseCode.trim().toUpperCase(); 
 		if (courseCode == null || courseCode.trim().isEmpty()) {
@@ -151,10 +147,6 @@ abstract class UniversityEntity{
 		return true;
 	}
 
-	/*
-	 * Removes the actual number of units of the course
-	 * This fixes the old hardcoded "totalUnits 3".
-	 */
 	protected final boolean removeCourse(String courseCode) {
 
 		if (!courses.containsKey(courseCode)) {

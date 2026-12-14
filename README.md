@@ -158,7 +158,11 @@ This repository contains the final project for Object-Oriented Programming (OOP)
 
 **Time:** 6:00 PM
 
-- [x] Currently known bugs fixed
+- [x] Currently known bugs fixed `existing ID duplicate`
+- [x] Created option 5: Drop course
+- [x] Removed CourseEnrollment on `ExternalAuditor.java`.
+- [x] Updated Special Administrative Update on `ExternalAuditor.java`.
+- [x] Moved adding and dropping audited Course to Special Administrative Update.
 - [ ] Final Check.
 
 ---

@@ -36,7 +36,7 @@ public class UniversitySystemv2 {
 				if (entity != null) {
 					if (entity instanceof CourseEnrollment) {
 						System.out.print("Course Code (e.g., IT202): ");
-						String code = scanner.nextLine();
+						String code = scanner.nextLine().trim();
 						System.out.print("Units: ");
 						int units = Integer.parseInt(scanner.nextLine());
 						((CourseEnrollment)entity).enrollCourse(code, units);
@@ -49,52 +49,75 @@ public class UniversitySystemv2 {
 			case "4":
 				UniversityEntity entity4 = selectEntity();
 				if (entity4 != null) {
-					double initialDue = ((Billing)entity4).calculateTuitionOrStipend();
-					System.out.println("[ASSESSMENT] Initial Computed Amount: PHP " + initialDue);
-					if (entity4 instanceof GraduateStudent) {
-						GraduateStudent grad = (GraduateStudent) entity4;
-						System.out.println("Grant Amount: PHP " + grad.getResearchGrant());
-					}
-					System.out.print("Apply Grant/Discount? (y/n): ");
-					String answer = scanner.nextLine();
-					if (answer.equalsIgnoreCase("y")) {
-						if (entity4 instanceof GraduateStudent) {
-							System.out.print("Enter flat research grant in PHP: ");
-							double val = Double.parseDouble(scanner.nextLine());
-							((Grant)entity4).applyGrant(val);
-							break;
-						} else if (entity4 instanceof TeachingAssistant) {
-							System.out.print("[ERROR] Scholarship or Grant not applicable. ");
-							break;
-						} else if (entity4 instanceof ExternalAuditor) {
-							System.out.print("Enter partner discount rate (e.g., 0.20 for 20%: ");
+					if (entity4 instanceof CourseEnrollment) {
+						if (entity4.getCourses().isEmpty()) {
+							System.out.print("[ERROR] No enrolled course found");
 						} else {
-							System.out.print("Enter discount rate (e.g., 0.20 for 20%): ");
+							((Record)entity4).issueTranscriptOrRecord();
+							System.out.print("Course Code (e.g., IT202): ");
+							String code = scanner.nextLine().trim();
+							if (code.isEmpty()) {
+								System.out.println("[ERROR] Course code cannot be empty.");
+							} else {
+								((CourseEnrollment)entity4).dropCourse(code);
+							}
 						}
-						double val = Double.parseDouble(scanner.nextLine());
-						((Scholarship)entity4).applyScholarship(val);
-						System.out.println("[ASSESSMENT] Updated Amount: PHP "
-						                   + ((Billing)entity4).calculateTuitionOrStipend());
+					} else {
+						System.out.print("[ERROR] Not Applicable to this Account");
 					}
 				}
 				break;
 			case "5":
 				UniversityEntity entity5 = selectEntity();
 				if (entity5 != null) {
-                ((Billing)entity5).calculateTuitionOrStipend();
+					double initialDue = ((Billing)entity5).calculateTuitionOrStipend();
+					System.out.println("[ASSESSMENT] Initial Computed Amount: PHP " + initialDue);
 					if (entity5 instanceof GraduateStudent) {
+						GraduateStudent grad = (GraduateStudent) entity5;
+						System.out.println("Grant Amount: PHP " + grad.getResearchGrant());
+					}
+					System.out.print("Apply Grant/Discount? (y/n): ");
+					String answer = scanner.nextLine();
+					if (answer.equalsIgnoreCase("y")) {
+						if (entity5 instanceof GraduateStudent) {
+							System.out.print("Enter flat research grant in PHP: ");
+							double val = Double.parseDouble(scanner.nextLine());
+							((Grant)entity5).applyGrant(val);
+							break;
+						} else if (entity5 instanceof TeachingAssistant) {
+							System.out.print("[ERROR] Scholarship or Grant not applicable. ");
+							break;
+						} else if (entity5 instanceof ExternalAuditor) {
+							System.out.print("Enter partner discount rate (e.g., 0.20 for 20%: ");
+						} else {
+							System.out.print("Enter discount rate (e.g., 0.20 for 20%): ");
+						}
+						double val = Double.parseDouble(scanner.nextLine());
+						((Scholarship)entity5).applyScholarship(val);
+						System.out.println("[ASSESSMENT] Updated Amount: PHP "
+						                   + ((Billing)entity5).calculateTuitionOrStipend());
+					}
+				}
+				break;
+			case "6":
+				UniversityEntity entity6 = selectEntity();
+				if (entity6 != null) {
+					((Billing)entity6).calculateTuitionOrStipend();
+					if (entity6 instanceof GraduateStudent) {
 						System.out.print("Use Grant as payment?(y/n): ");
 						String option = scanner.nextLine();
 						if (option.equalsIgnoreCase("y")) {
-						((GraduateStudent)entity5).useGrant();
+							((GraduateStudent)entity6).useGrant();
 						}
 					}
-                    if (entity5.getBalance() <= 0) { break; }
-                    
+					if (entity6.getBalance() <= 0) {
+						break;
+					}
+
 					System.out.print("Enter Payment Amount (PHP): ");
 					double amt = Double.parseDouble(scanner.nextLine());
 					if (amt > 0) {
-						((Billing)entity5).processPayment(amt);
+						((Billing)entity6).processPayment(amt);
 					} else {
 						System.out.println("[ERROR] Invalid payment amount.");
 					}
@@ -102,16 +125,16 @@ public class UniversitySystemv2 {
 				break;
 
 
-			case "6":
-				UniversityEntity entity6 = selectEntity();
-				if (entity6 != null) {
-				    ((Billing)entity6).calculateTuitionOrStipend();
-					((Record)entity6).issueTranscriptOrRecord();
-					((Clearance)entity6).approveClearance();
+			case "7":
+				UniversityEntity entity7 = selectEntity();
+				if (entity7 != null) {
+					((Billing)entity7).calculateTuitionOrStipend();
+					((Record)entity7).issueTranscriptOrRecord();
+					((Clearance)entity7).approveClearance();
 				}
 				break;
 
-			case "7":
+			case "8":
 				UniversityEntity target = selectEntity();
 				if (target != null) {
 					System.out.println(((SpecialUpdate)target).getSpecialUpdateMenu());
@@ -140,15 +163,24 @@ public class UniversitySystemv2 {
 		System.out.println("1. List All Registered Records");
 		System.out.println("2. Register New Person");
 		System.out.println("3. Enroll Course");
-		System.out.println("4. Assess Tuition / Billing & Apply Grant");
-		System.out.println("5. Process Payment");
-		System.out.println("6. View Official Record & Check Clearance");
-		System.out.println("7. Special Administrative Update");
+		System.out.println("4. Drop Course");
+		System.out.println("5. Assess Tuition / Billing & Apply Grant");
+		System.out.println("6. Process Payment");
+		System.out.println("7. View Official Record & Check Clearance");
+		System.out.println("8. Special Administrative Update");
 		System.out.println("0. Exit System");
 		System.out.print("Select option: ");
 	}
 
-
+	private static boolean checkID(String id) {
+		for (int i = 0; i < database.size(); i++) {
+			UniversityEntity idcheck = database.get(i);
+			if (idcheck.getId().equals(id)) {
+				return true;
+			}
+		}
+		return false;
+	}
 
 	private static void registration() {
 		System.out.print("Type (1=Undergrad, 2=Grad, 3=Exchange, 4=TA, 5=Auditor): ");
@@ -157,7 +189,6 @@ public class UniversitySystemv2 {
 			System.out.println("[ERROR] Invalid Input ");
 			return;
 		}
-
 		System.out.print("Enter ID: ");
 		String id = scanner.nextLine();
 
@@ -167,7 +198,7 @@ public class UniversitySystemv2 {
 		if (id.isEmpty() || name.isEmpty()) {
 			System.out.println("[NOTICE] ID or Name cannot be empty");
 			return;
-		} else if (database.contains(id)) { //ISSUE
+		} else if (checkID(id)) {
 			System.out.println("[NOTICE] ID number already exists in the system");
 			return;
 		}

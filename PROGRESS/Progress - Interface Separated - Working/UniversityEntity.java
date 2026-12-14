@@ -57,6 +57,7 @@ abstract class UniversityEntity{
 	}
 
 	public abstract String getRecordSummary();
+	
 	public abstract void registerToSystem();
 
 	public final String getId() {
@@ -67,7 +68,7 @@ abstract class UniversityEntity{
 		return fullName;
 	}
 
-	protected final int getTotalUnits() {
+	public final int getTotalUnits() {
 		return totalUnits;
 	}
 
@@ -79,7 +80,7 @@ abstract class UniversityEntity{
 		this.balance = Math.max(0.0, balance);
 	}
 
-	protected double getDiscountRate() {
+	public double getDiscountRate() {
 		return discountRate;
 	}
 
@@ -101,10 +102,9 @@ abstract class UniversityEntity{
 	    this.totalPayment += payment;
 	}
 	
-	protected double getTotalPayment(){
+	public double getTotalPayment(){
 	    return totalPayment;
 	}
-
 
 	protected final void setCleared(boolean cleared) {
 		this.cleared = cleared;

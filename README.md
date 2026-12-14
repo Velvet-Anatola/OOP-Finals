@@ -11,13 +11,13 @@ This repository contains the final project for Object-Oriented Programming (OOP)
 ### Implementation Status
 - [x] `UniversityEntityOperations.java`
 - [x] `RegularUndergrad.java`
-- [ ] `GraduateStudent.java`
-- [ ] `ExchangeStudent.java`
-- [ ] `TeachingAssistant.java`
-- [ ] `ExternalAuditor.java`
-- [ ] `UniversityLegacySystem.java`
+- [x] `GraduateStudent.java`
+- [x] `ExchangeStudent.java`
+- [x] `TeachingAssistant.java`
+- [x] `ExternalAuditor.java`
+- [x] `UniversityLegacySystem.java`
 
-**Progress:** 2 / 7 completed
+**Progress:** 7 / 7 completed
 
 ---
 
@@ -162,7 +162,8 @@ This repository contains the final project for Object-Oriented Programming (OOP)
 - [x] Created option 5: Drop course
 - [x] Removed CourseEnrollment on `ExternalAuditor.java`.
 - [x] Updated Special Administrative Update on `ExternalAuditor.java`.
-- [x] Moved adding and dropping audited Course to Special Administrative Update.
+- [x] Moved adding and dropping audited Courses to Special Administrative Update.
+- [x] Removed discount on `ExternalAuditor.java`.
 - [ ] Final Check.
 
 ---

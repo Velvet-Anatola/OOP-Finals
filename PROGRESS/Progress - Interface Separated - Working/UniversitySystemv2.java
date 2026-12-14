@@ -1,4 +1,4 @@
-import java.util.ArrayList;  //OKAY NA TO GUYS
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Scanner;
 
@@ -88,7 +88,8 @@ public class UniversitySystemv2 {
 							System.out.print("[ERROR] Scholarship or Grant not applicable. ");
 							break;
 						} else if (entity5 instanceof ExternalAuditor) {
-							System.out.print("Enter partner discount rate (e.g., 0.20 for 20%: ");
+							System.out.print("[ERROR] Scholarship or Grant not applicable. ");
+							break;
 						} else {
 							System.out.print("Enter discount rate (e.g., 0.20 for 20%): ");
 						}
@@ -110,7 +111,8 @@ public class UniversitySystemv2 {
 							((GraduateStudent)entity6).useGrant();
 						}
 					}
-					if (entity6.getBalance() <= 0) {
+					if (entity6.getBalance() <= 0){
+					    System.out.println("Total Balance: " + entity6.getBalance());
 						break;
 					}
 

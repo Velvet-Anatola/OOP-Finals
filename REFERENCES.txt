@@ -9,5 +9,3 @@ Fogel, K. (2023). Transitioning to Java: Kickstart your polyglot programming jou
 Pegram, A. (2011, December 7). *Cast an object to an interface in Java?* Stack Overflow. https://stackoverflow.com/questions/8408892/cast-an-object-to-an-interface-in-java
 
 Skeet, J. (2009, January 29). *Make a negative number positive*. Stack Overflow. https://stackoverflow.com/questions/493494/make-a-negative-number-positive
-
-GeeksforGeeks. (2025, December 24). *Stream anyMatch() in Java with examples*. https://www.geeksforgeeks.org/java/stream-anymatch-java-examples/

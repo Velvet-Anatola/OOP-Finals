@@ -156,8 +156,10 @@ This repository contains the final project for Object-Oriented Programming (OOP)
 
 **Contributor:** Angelo
 
-**Time:** 5:00 AM 
+**Time:** 6:00 PM
 
+- [x] Currently known bugs fixed
+- [ ] Final Check.
 
 ---
 
@@ -168,18 +170,20 @@ This repository contains the final project for Object-Oriented Programming (OOP)
 - [x] Complete `ExchangeStudent.java`.
 - [x] Complete `TeachingAssistant.java`.
 - [x] Complete `ExternalAuditor.java`.
-- [ ] Implement `UniversitySystemv2.java`.
+- [x] Complete `RegularUndergrad.java`.
+- [x] Complete `UniversityEntity.java`.
+- [x] Implement `UniversitySystemv2.java`.
 
 ### Code Refactoring
 - [x] Remove obsolete refactoring files.
-- [ ] Review inheritance and polymorphism.
+- [x] Review inheritance and polymorphism.
 - [x] Check encapsulation and access modifiers.
 - [x] Remove duplicate attributes and methods.
 - [x] Complete all overridden methods.
 
 ### Testing and Finalization
-- [ ] Test individual class implementations.
-- [ ] Test method overriding and inheritance.
+- [x] Test individual class implementations.
+- [x] Test method overriding and inheritance.
 - [ ] Test system integration.
 - [ ] Fix identified bugs.
 - [ ] Perform final code review.
@@ -204,11 +208,11 @@ This repository contains the final project for Object-Oriented Programming (OOP)
 |---|---|
 | University Entity Operations | Completed |
 | Regular Undergraduate | Completed |
-| Graduate Student | Pending |
-| Exchange Student | Pending |
-| Teaching Assistant | Pending |
-| External Auditor | Pending |
-| University Legacy System | Pending |
+| Graduate Student | Completed |
+| Exchange Student | Completed |
+| Teaching Assistant | Completed |
+| External Auditor | Completed |
+| University Legacy System | Completed |
 
 ---
 

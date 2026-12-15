@@ -1,13 +1,13 @@
 Folder - Final Refactoring - **Final Version of our implementation**
 
-Folder - PROGRESS/Progress - Interface Separated - Working
+Folder - PROGRESS/Progress - Interface Separated - Working - **Version before our final implementation*
 
-Folder - PROGRESS/Before Separating Interface 
+Folder - PROGRESS/Before Separating Interface - **Implementation Presented during the defense**
 
-Folder - Scrapped - Discarded attempts on refactoring.
+Folder - Scrapped - **Discarded attempts on refactoring.**
 
-REFERENCES.txt - Contains the references that we used during this project. 
+REFERENCES.txt - **Contains the references that we used during this project.**
 
-UniversityLegacySystem.java - Original Version
+UniversityLegacySystem.java - **Original Version**
 
 

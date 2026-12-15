@@ -1,1 +1,13 @@
+Folder - Final Refactoring - **Final Version of our implementation**
+
+Folder - PROGRESS/Progress - Interface Separated - Working
+
+Folder - PROGRESS/Before Separating Interface 
+
+Folder - Scrapped - Discarded attempts on refactoring.
+
+REFERENCES.txt - Contains the references that we used during this project. 
+
+UniversityLegacySystem.java - Original Version
+
 

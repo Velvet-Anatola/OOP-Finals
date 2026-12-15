@@ -6,8 +6,8 @@ Folder - PROGRESS/Before Separating Interface - **Implementation Presented durin
 
 Folder - Scrapped - **Discarded attempts on refactoring.**
 
-REFERENCES.txt - **Contains the references that we used during this project.**
+Folder - Documents - **Contains UML Diagram, Original UniversityLegacySystem.java and References**
 
-UniversityLegacySystem.java - **Original Version**
+
 
 

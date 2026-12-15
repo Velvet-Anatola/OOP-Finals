@@ -45,7 +45,7 @@ This repository contains the final project for Object-Oriented Programming (OOP)
 
 **Updates:**
 - [x] Added getter methods.
-- [ ] Implement remaining missing getters.
+- [x] Implement remaining missing getters.
 - [x] Marked unfinished implementations with comments.
 
 **Contributor:** Angelo
@@ -69,7 +69,7 @@ This repository contains the final project for Object-Oriented Programming (OOP)
 
 **Technical Notes:**
 - [x] Review whether `private double discountRate` can be moved into `UniversityEntityOperations.java`.
-- [ ] Check for duplicate attributes and unnecessary code repetition.
+- [x] Check for duplicate attributes and unnecessary code repetition.
 
 **Contributor:** Angelo
 
@@ -82,11 +82,10 @@ This repository contains the final project for Object-Oriented Programming (OOP)
 **Time:** 11:42 PM
 
 **Pending Methods:**
-- [ ] `applyScholarshipOrGrant()`
-- [ ] `issueTranscriptOrRecord()`
-- [ ] `approveClearance()`
-- [ ] `getRecordSummary()`
-- [ ] `SpecialUpdateMenu()`
+- [x] `issueTranscriptOrRecord()`
+- [x] `approveClearance()`
+- [x] `getRecordSummary()`
+- [x] `SpecialUpdateMenu()`
 
 **Contributor:** Angelo
 
@@ -102,7 +101,7 @@ This repository contains the final project for Object-Oriented Programming (OOP)
 - [x] Followed the general structure of `RegularUndergrad.java`.
 - [x] Added class-specific differences.
 - [x] Complete remaining overridden methods.
-- [ ] Review method implementations.
+- [x] Review method implementations.
 - [x] Ensure consistency with the parent class.
 
 **Contributor:** Angelo
@@ -164,7 +163,7 @@ This repository contains the final project for Object-Oriented Programming (OOP)
 - [x] Updated Special Administrative Update on `ExternalAuditor.java`.
 - [x] Moved adding and dropping audited Courses to Special Administrative Update.
 - [x] Removed discount on `ExternalAuditor.java`.
-- [ ] Final Check.
+- [x] Final Check.
 
 ---
 
@@ -189,9 +188,9 @@ This repository contains the final project for Object-Oriented Programming (OOP)
 ### Testing and Finalization
 - [x] Test individual class implementations.
 - [x] Test method overriding and inheritance.
-- [ ] Test system integration.
-- [ ] Fix identified bugs.
-- [ ] Perform final code review.
+- [x] Test system integration.
+- [x] Fix identified bugs.
+- [x] Perform final code review.
 
 ---
 

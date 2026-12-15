@@ -9,3 +9,10 @@ Fogel, K. (2023). Transitioning to Java: Kickstart your polyglot programming jou
 Pegram, A. (2011, December 7). *Cast an object to an interface in Java?* Stack Overflow. https://stackoverflow.com/questions/8408892/cast-an-object-to-an-interface-in-java
 
 Skeet, J. (2009, January 29). *Make a negative number positive*. Stack Overflow. https://stackoverflow.com/questions/493494/make-a-negative-number-positive
+
+
+AI Usage:
+
+https://chatgpt.com/share/6b210c5b-1cac-83ec-afa2-8c3da3f36434
+
+https://chatgpt.com/share/6b210cdb-5804-83ec-8d79-7c9c85cfbd66
